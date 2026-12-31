@@ -169,7 +169,7 @@
 
     if (desenho.ano_estreia) chips.push('<span class="chip">' + escaparHTML(desenho.ano_estreia) + '</span>');
     if (desenho.decada_popularidade) {
-      chips.push('<span class="chip">Anos ' + (String(desenho.decada_popularidade) === "1980" ? "80" : "90") + '</span>');
+      chips.push('<span class="chip">Anos ' + (String(desenho.decada_popularidade) === "1980" ? "80" : String(desenho.decada_popularidade) === "1990" ? "90" : "2000") + '</span>');
     }
     if (desenho.pais) chips.push('<span class="chip">' + escaparHTML(desenho.pais) + '</span>');
     chips.push('<span class="chip chip-status status-' + escaparHTML(status) + '">' +
@@ -231,6 +231,57 @@
     '</li>';
   }
 
+  /* ---------- vídeo oficial embarcado (YouTube) ----------
+     Campo opcional desenho.video_oficial:
+       { youtube_id, titulo, canal, tipo: "abertura" | "trailer" }
+     Só entra vídeo de canal oficial confirmado. O iframe
+     youtube-nocookie só é criado após o clique no botão play
+     (handler em app.js); nada abre o YouTube em nova aba. */
+  var YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
+
+  function youtubeIdValido(id) {
+    return typeof id === "string" && YOUTUBE_ID_RE.test(id.trim());
+  }
+
+  function videoOficialHTML(desenho) {
+    var video = desenho.video_oficial || null;
+    var tipo = video && typeof video.tipo === "string"
+      ? video.tipo.toLowerCase() : "";
+    var rotulo = tipo === "trailer" ? "Trailer oficial"
+      : tipo === "abertura" ? "Abertura oficial" : "Vídeo oficial";
+
+    if (!video || !youtubeIdValido(video.youtube_id)) {
+      return '<section class="video-box" aria-labelledby="video-titulo">' +
+        '<h2 id="video-titulo">Abertura oficial</h2>' +
+        '<p class="video-sem-video">Nenhuma abertura ou trailer de canal oficial ' +
+        'confirmado ainda para este desenho.</p></section>';
+    }
+
+    var id = video.youtube_id.trim();
+    var titulo = video.titulo || (rotulo + " — " +
+      (desenho.titulo_brasil || desenho.titulo_original || ""));
+    var canal = video.canal || null;
+
+    return '<section class="video-box" aria-labelledby="video-titulo">' +
+      '<h2 id="video-titulo">' + escaparHTML(rotulo) + '</h2>' +
+      '<div class="video-player">' +
+        '<button type="button" class="btn btn-video" data-youtube-id="' + escaparHTML(id) + '" ' +
+          'data-video-titulo="' + escaparHTML(titulo) + '" ' +
+          'aria-label="Assistir aqui: ' + escaparHTML(titulo) +
+          (canal ? ' (canal ' + escaparHTML(canal) + ')' : '') + '">' +
+          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+          '<span>Assistir ' + (tipo === "trailer" ? "ao trailer" : "à abertura") + '</span>' +
+        '</button>' +
+        '<div class="video-embed" hidden></div>' +
+      '</div>' +
+      '<p class="video-titulo-video">' + escaparHTML(titulo) + '</p>' +
+      (canal
+        ? '<p class="video-credito">Vídeo do canal oficial <strong>' +
+          escaparHTML(canal) + '</strong> no YouTube, exibido aqui mesmo.</p>'
+        : '<p class="video-credito">Vídeo oficial no YouTube, exibido aqui mesmo.</p>') +
+      '</section>';
+  }
+
   function temporadasHTML(desenho) {
     var temporadas = Array.isArray(desenho.temporadas) ? desenho.temporadas : [];
     if (!temporadas.length) {
@@ -246,20 +297,30 @@
     var html = '<section class="seasons" aria-labelledby="temporadas-titulo">' +
       '<h2 id="temporadas-titulo">Temporadas e episódios</h2>';
 
-    ordenadas.forEach(function (temporada) {
+    ordenadas.forEach(function (temporada, indice) {
       var episodios = (Array.isArray(temporada.episodios) ? temporada.episodios : [])
         .slice()
         .sort(function (a, b) { return (a.numero || 0) - (b.numero || 0); });
 
-      html += '<div class="season">' +
-        '<div class="season-head">' +
-          '<h3>Temporada ' + escaparHTML(temporada.numero) + '</h3>' +
-          '<span>' + episodios.length + (episodios.length === 1 ? " episódio catalogado" : " episódios catalogados") + '</span>' +
-        '</div>' +
+      /* nome_temporada cobre arco/saga (ex.: animes):
+         "Temporada 1 — Saga do Santuário" ou só o nome. */
+      var nome = typeof temporada.nome_temporada === "string" &&
+        temporada.nome_temporada.trim() ? temporada.nome_temporada.trim() : null;
+      var tituloTemporada = temporada.numero != null
+        ? "Temporada " + temporada.numero + (nome ? " — " + nome : "")
+        : (nome || "Temporada");
+
+      /* <details> recolhível: primeira temporada aberta. */
+      html += '<details class="season"' + (indice === 0 ? " open" : "") + '>' +
+        '<summary class="season-head">' +
+          '<span class="season-title">' + escaparHTML(tituloTemporada) + '</span>' +
+          '<span class="season-count">' + episodios.length +
+            (episodios.length === 1 ? " episódio catalogado" : " episódios catalogados") + '</span>' +
+        '</summary>' +
         (episodios.length
           ? '<ol class="episode-list">' + episodios.map(episodioHTML).join("") + '</ol>'
-          : '<p class="empty-state">Nenhum episódio catalogado nesta temporada.</p>') +
-        '</div>';
+          : '<p class="empty-state season-empty">Nenhum episódio catalogado nesta temporada.</p>') +
+        '</details>';
     });
 
     return html + '</section>';
@@ -279,7 +340,7 @@
       : archive.dublagem_pt === false ? "Não" : null;
 
     var decada = desenho.decada_popularidade
-      ? (String(desenho.decada_popularidade) === "1980" ? "Anos 80" : "Anos 90")
+      ? (String(desenho.decada_popularidade) === "1980" ? "Anos 80" : String(desenho.decada_popularidade) === "1990" ? "Anos 90" : "Anos 2000")
       : null;
 
     var totais = null;
@@ -309,6 +370,8 @@
         '</dl>' +
       '</div>' +
     '</div>' +
+
+    videoOficialHTML(desenho) +
 
     '<section class="archive-box" aria-labelledby="archive-titulo">' +
       '<h2 id="archive-titulo">Internet Archive</h2>' +
@@ -365,6 +428,9 @@
     posterSVG: posterSVG,
     cardHTML: cardHTML,
     detalheHTML: detalheHTML,
+    youtubeIdValido: youtubeIdValido,
+    videoOficialHTML: videoOficialHTML,
+    temporadasHTML: temporadasHTML,
     contarTemporadas: contarTemporadas,
     contarEpisodios: contarEpisodios,
     carregarCatalogo: carregarCatalogo

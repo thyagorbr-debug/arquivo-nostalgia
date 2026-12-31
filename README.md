@@ -46,6 +46,7 @@ Funcionalidades:
     app.js         (inicialização, estado, eventos, roteamento por hash)
     catalog.js     (dados, rótulos de status, arte SVG, renderização)
     search.js      (busca, filtros e ordenação — funções puras)
+    admin.js       (área administrativa #/admin — PIN + vídeos pessoais locais)
   /data
     cartoons.json  (O CATÁLOGO — única fonte de dados)
   index.html
@@ -91,9 +92,16 @@ python3 -m http.server 8000
         "url_publicavel": "https://archive.org/details/…",
         "observacao": "Texto livre sobre o que foi localizado."
       },
+      "video_oficial": {
+        "youtube_id": "ID_DO_VIDEO",
+        "titulo": "He-Man — Abertura oficial",
+        "canal": "Nome do canal oficial",
+        "tipo": "abertura"
+      },
       "temporadas": [
         {
           "numero": 1,
+          "nome_temporada": null,
           "episodios": [
             {
               "numero": 1,
@@ -134,7 +142,9 @@ python3 -m http.server 8000
 | `archive.dublagem_pt` | `true`/`false`/`null` | Há dublagem em português? `null` = não confirmado. |
 | `archive.url_publicavel` | texto ou `null` | Link direto do item/coleção no Archive. Só preencha se o item foi verificado **e** pode ser publicado (ver Direitos). |
 | `archive.observacao` | texto | O que foi localizado, ressalvas etc. |
+| `video_oficial` | objeto ou ausente | Abertura/trailer de **canal oficial** confirmado no YouTube: `{youtube_id, titulo, canal, tipo}` com `tipo` = `"abertura"` ou `"trailer"`. Embarcado via `youtube-nocookie.com` só após clique, um por vez, com crédito do canal. Sem o campo (ou com `youtube_id` inválido), a ficha mostra aviso honesto e nenhum player. Nunca use vídeo de canal de terceiro. |
 | `temporadas[].numero` | número | Número real da temporada (nunca crie temporada artificial). |
+| `temporadas[].nome_temporada` | texto ou `null` | Nome do arco/saga quando houver (ex.: `"Saga do Santuário"`); exibido como “Temporada N — Nome” e incluído na busca. Temporadas são recolhíveis (`<details>`, primeira aberta). |
 | `temporadas[].episodios[]` | lista | Episódios catalogados daquela temporada. |
 | `episodios[].numero` | número | Número do episódio na temporada. |
 | `episodios[].nome_original` | texto | Nome original do episódio. |
@@ -193,6 +203,36 @@ status, observação e links.
   como se fossem capas oficiais.
 - Este é um catálogo feito por fãs, sem afiliação com emissoras ou estúdios,
   e não hospeda nenhum vídeo.
+
+## Área administrativa (`#/admin`) — vídeos pessoais
+
+Link discreto **“Área administrativa”** no rodapé, rota `#/admin`. É a área
+pessoal do dono para guardar links dos próprios vídeos (ex.: gravados no
+celular e enviados para YouTube não listado, Vimeo ou um arquivo `.mp4`).
+
+- **PIN de 4 dígitos definido pelo dono** no primeiro acesso neste navegador
+  (com confirmação). Não existe PIN padrão nem PIN no código: guarda-se só o
+  **hash SHA-256 + salt aleatório** no `localStorage`. Teclado numérico na tela
+  e teclado físico, envio automático no 4º dígito, PIN errado recusado.
+  Desbloqueio vale só para a sessão do navegador (`sessionStorage`); há botão
+  **Sair/bloquear**, **trocar PIN** (exige o atual) e **redefinir tudo**
+  (apaga PIN e links locais, com confirmação).
+- **CRUD de vídeos:** título, URL e observação opcional. Play embarcado com
+  clique para carregar, um por vez: YouTube via `youtube-nocookie`, Vimeo via
+  player oficial, `.mp4`/`.webm` direto com `<video controls>`; outros links
+  abrem em nova aba. Só URLs `http(s)` são aceitas.
+- **Exportar/importar JSON** da lista, para levar os links entre aparelhos
+  (importação mescla sem duplicar URL).
+
+### Limites (importante)
+
+Site estático, **sem servidor e sem conta**: o PIN protege apenas esta
+interface, neste navegador — não é segurança de verdade contra quem tem o
+aparelho desbloqueado ou sabe inspecionar o navegador. Os links ficam salvos
+**só neste aparelho/navegador** (`localStorage`): não são publicados no site,
+não sincronizam e somem se os dados do navegador forem limpos (exporte o JSON
+como backup). **Não guarde link sensível aqui.** A criptografia do PIN exige
+contexto seguro (HTTPS ou `localhost`).
 
 ## Publicação no GitHub Pages
 

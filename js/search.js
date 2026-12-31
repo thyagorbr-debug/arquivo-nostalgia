@@ -29,7 +29,7 @@
       desenho.ano_estreia,
       desenho.decada_popularidade,
       desenho.decada_popularidade === "1980" || desenho.decada_popularidade === 1980 ? "anos 80" : "",
-      desenho.decada_popularidade === "1990" || desenho.decada_popularidade === 1990 ? "anos 90" : ""
+      desenho.decada_popularidade === "1990" || desenho.decada_popularidade === 1990 ? "anos 90" : desenho.decada_popularidade === "2000" || desenho.decada_popularidade === 2000 ? "anos 2000" : ""
     ];
 
     if (Array.isArray(desenho.emissoras_brasil)) {
@@ -40,6 +40,7 @@
       desenho.temporadas.forEach(function (temporada) {
         partes.push("temporada " + temporada.numero);
         partes.push("season " + temporada.numero);
+        if (temporada.nome_temporada) partes.push(temporada.nome_temporada);
         if (Array.isArray(temporada.episodios)) {
           temporada.episodios.forEach(function (episodio) {
             partes.push(episodio.nome_original);

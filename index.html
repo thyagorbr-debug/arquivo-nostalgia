@@ -65,6 +65,7 @@
             <option value="">Todas</option>
             <option value="1980">Anos 80</option>
             <option value="1990">Anos 90</option>
+            <option value="2000">Anos 2000 (extra)</option>
           </select>
         </div>
         <div class="filter-field">
@@ -124,6 +125,11 @@
       <p class="breadcrumb"><a href="#/" class="btn btn-ghost btn-back">← Voltar ao catálogo</a></p>
       <div id="detalhe-conteudo"></div>
     </article>
+
+    <!-- ============ ÁREA ADMINISTRATIVA (PIN, só neste navegador) ============ -->
+    <div id="view-admin" hidden>
+      <div id="admin-conteudo"></div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -131,6 +137,7 @@
     <p>Catálogo feito por fãs, sem afiliação com emissoras ou estúdios. Arte dos cards gerada em CSS/SVG —
       nenhuma capa oficial é reproduzida. Links externos apontam apenas para itens confirmados no Internet Archive.</p>
     <p class="footer-vhs" aria-hidden="true">▶ PLAY&nbsp;&nbsp;⏪ REW&nbsp;&nbsp;⏸ PAUSE&nbsp;&nbsp;⏹ STOP&nbsp;&nbsp;● REC</p>
+    <p class="footer-admin"><a href="#/admin" aria-label="Área administrativa protegida por PIN">Área administrativa</a></p>
   </footer>
 
   <noscript>
@@ -139,6 +146,7 @@
 
   <script src="js/catalog.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

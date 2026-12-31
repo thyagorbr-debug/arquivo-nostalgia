@@ -21,7 +21,7 @@
 
   var el = {};
   [
-    "view-home", "view-desenho", "detalhe-conteudo",
+    "view-home", "view-desenho", "view-admin", "detalhe-conteudo",
     "campo-busca", "btn-limpar-busca", "form-busca",
     "filtro-decada", "filtro-pais", "filtro-disponibilidade",
     "ordenacao", "btn-limpar-filtros",
@@ -91,6 +91,7 @@
     var desenho = estado.desenhos.filter(function (d) { return d.id === id; })[0];
 
     el["view-home"].hidden = true;
+    el["view-admin"].hidden = true;
     el["view-desenho"].hidden = false;
 
     if (!desenho) {
@@ -113,6 +114,7 @@
 
   function renderizarCatalogo() {
     el["view-desenho"].hidden = true;
+    el["view-admin"].hidden = true;
     el["view-home"].hidden = false;
     document.title = "Arquivo Nostalgia — Desenhos Clássicos";
   }
@@ -122,7 +124,14 @@
   function aplicarRota() {
     var hash = window.location.hash || "#/";
     var casamento = hash.match(/^#\/desenho\/(.+)$/);
-    if (casamento) {
+    if (hash === "#/admin") {
+      el["view-home"].hidden = true;
+      el["view-desenho"].hidden = true;
+      el["view-admin"].hidden = false;
+      document.title = "Área administrativa — Arquivo Nostalgia";
+      window.scrollTo(0, 0);
+      if (window.ArquivoNostalgia.admin) window.ArquivoNostalgia.admin.mostrar();
+    } else if (casamento) {
       renderizarDetalhe(decodeURIComponent(casamento[1]));
     } else {
       renderizarCatalogo();
@@ -184,6 +193,48 @@
       renderizarHome();
     });
 
+    /* Vídeo oficial: iframe youtube-nocookie só após o clique,
+       um vídeo por vez (fecha qualquer outro já aberto) e
+       nunca abre o YouTube em nova aba. */
+    el["detalhe-conteudo"].addEventListener("click", function (evento) {
+      var botao = evento.target.closest
+        ? evento.target.closest(".btn-video[data-youtube-id]") : null;
+      if (!botao) return;
+
+      var id = botao.getAttribute("data-youtube-id") || "";
+      if (!catalog.youtubeIdValido(id)) return;
+
+      /* Um por vez: remove iframes abertos e restaura os botões. */
+      document.querySelectorAll(".video-embed iframe").forEach(function (iframe) {
+        var caixa = iframe.closest(".video-player");
+        iframe.remove();
+        if (caixa) {
+          var embed = caixa.querySelector(".video-embed");
+          var btn = caixa.querySelector(".btn-video");
+          if (embed) embed.hidden = true;
+          if (btn) btn.hidden = false;
+        }
+      });
+
+      var player = botao.closest(".video-player");
+      var destino = player ? player.querySelector(".video-embed") : null;
+      if (!destino) return;
+
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(id.trim()) + "?autoplay=1&rel=0";
+      iframe.title = botao.getAttribute("data-video-titulo") || "Vídeo oficial";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; " +
+        "encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+
+      destino.appendChild(iframe);
+      destino.hidden = false;
+      botao.hidden = true;
+    });
+
     window.addEventListener("hashchange", aplicarRota);
   }
 
@@ -205,6 +256,7 @@
   /* ---------- início ---------- */
 
   ligarEventos();
+  aplicarRota(); /* #/admin funciona mesmo se o catálogo falhar */
 
   catalog.carregarCatalogo()
     .then(function (dados) {
@@ -212,7 +264,7 @@
       montarOpcoesDeFiltro();
       renderizarContadores();
       renderizarHome();
-      aplicarRota();
+      if (window.location.hash !== "#/admin") aplicarRota();
     })
     .catch(mostrarErro);
 })();

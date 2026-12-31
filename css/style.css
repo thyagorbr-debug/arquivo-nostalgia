@@ -355,6 +355,39 @@ a { color: var(--cyan); }
 .archive-box p { color: var(--ink-soft); margin: 6px 0; }
 .archive-box .btn { margin-top: 10px; }
 
+/* Vídeo oficial embarcado (abertura/trailer, youtube-nocookie) */
+.video-box {
+  margin-top: 22px; padding: 18px;
+  background: #0f0a18; border: 2px solid var(--pink); border-radius: var(--radius);
+}
+.video-box h2 {
+  margin: 0 0 12px; font-size: 1.1rem;
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: .5px;
+}
+.video-player { max-width: 760px; }
+.btn-video {
+  width: 100%; justify-content: center; gap: 14px;
+  min-height: 64px; padding: 16px 22px; font-size: 1.05rem;
+  background: var(--pink); color: #fff;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.5);
+}
+.btn-video:hover { background: #ff4d9c; }
+.btn-video-icone {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--pink); font-size: 1.1rem;
+  padding-left: 3px;
+}
+.video-embed {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  background: #000; border-radius: 12px; overflow: hidden;
+}
+.video-embed iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.video-titulo-video { color: var(--ink); font-weight: 700; margin: 12px 0 2px; }
+.video-credito, .video-sem-video { color: var(--ink-soft); margin: 4px 0 0; }
+
 /* Hierarquia temporada > episódios */
 .seasons { margin-top: 30px; }
 .seasons > h2 {
@@ -366,12 +399,22 @@ a { color: var(--cyan); }
   border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
 }
 .season-head {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   padding: 14px 18px; background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  min-height: 48px; cursor: pointer; list-style: none;
 }
-.season-head h3 { margin: 0; font-size: 1.1rem; }
-.season-head span { color: var(--muted); font-size: .86rem; font-family: var(--font-mono); }
+.season-head::-webkit-details-marker { display: none; }
+.season-head::before {
+  content: "▶"; flex: none; color: var(--yellow); font-size: .9rem;
+  transition: transform .15s;
+}
+.season[open] > .season-head { border-bottom: 1px solid var(--border); }
+.season[open] > .season-head::before { transform: rotate(90deg); }
+.season-head:hover .season-title { color: var(--yellow); }
+.season-head:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.season-title { margin: 0; font-size: 1.1rem; font-weight: 800; }
+.season-count { color: var(--muted); font-size: .86rem; font-family: var(--font-mono); }
+.season-empty { margin: 14px; }
 .episode-list { list-style: none; margin: 0; padding: 0; }
 .episode {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
@@ -400,6 +443,18 @@ a { color: var(--cyan); }
 .site-footer strong { color: var(--ink); font-family: var(--font-display); letter-spacing: .5px; }
 .footer-vhs { font-family: var(--font-mono); color: var(--cyan); letter-spacing: 2px; font-size: .8rem; }
 
+/* ---------- Celular: guia de episódios legível ---------- */
+@media (max-width: 560px) {
+  .season-head { padding: 12px 14px; }
+  .season-title { font-size: 1rem; flex: 1 1 auto; }
+  .episode { padding: 12px 14px; gap: 6px 10px; }
+  .episode-info { flex: 1 1 150px; }
+  .episode-name { overflow-wrap: anywhere; }
+  .episode-sem-link { flex: 1 1 100%; padding-left: 54px; }
+  .episode .btn { margin-left: 54px; }
+  .video-box, .archive-box { padding: 14px; }
+}
+
 /* ---------- Telas maiores ---------- */
 @media (min-width: 720px) {
   .site-header { padding: 14px 28px; }
@@ -420,3 +475,97 @@ a { color: var(--cyan); }
   }
   .card:hover { transform: none; }
 }
+
+/* ---------- Área administrativa (PIN + vídeos pessoais) ---------- */
+.footer-admin { margin-top: 10px; font-size: .82rem; }
+.footer-admin a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer-admin a:hover { color: var(--cyan); }
+
+#view-admin { padding: 24px 16px 8px; }
+.admin-box {
+  max-width: 760px; margin: 0 auto; padding: 22px 18px;
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.admin-box h1 { font-family: var(--font-display); font-size: 1.45rem; margin: 0 0 6px; }
+.admin-box h2 { font-size: 1.05rem; margin: 24px 0 10px; }
+.admin-sub { color: var(--ink-soft); margin: 0 0 14px; }
+.admin-ajuda { color: var(--muted); font-size: .88rem; text-align: center; }
+.admin-erro {
+  background: rgba(255, 46, 136, .14); border: 1px solid var(--pink);
+  color: #ffd7e8; border-radius: 10px; padding: 10px 14px; font-weight: 600;
+}
+.admin-ok {
+  background: rgba(46, 230, 200, .12); border: 1px solid var(--cyan);
+  color: #d3fff5; border-radius: 10px; padding: 10px 14px; font-weight: 600;
+}
+.admin-aviso {
+  margin: 22px 0 14px; padding: 14px 16px; font-size: .92rem;
+  background: rgba(255, 210, 63, .08); border: 1px dashed var(--yellow);
+  border-radius: 10px; color: var(--ink-soft);
+}
+
+.pin-pontos { display: flex; justify-content: center; gap: 16px; margin: 20px 0 18px; }
+.pin-ponto {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--muted); background: transparent;
+}
+.pin-ponto-cheio { background: var(--yellow); border-color: var(--yellow); }
+.pin-teclado {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  max-width: 300px; margin: 0 auto;
+}
+.pin-tecla {
+  min-height: 60px; font-size: 1.4rem; font-weight: 700; cursor: pointer;
+  font-family: var(--font-mono); color: var(--ink);
+  background: var(--surface-2); border: 2px solid var(--border);
+  border-radius: 12px;
+}
+.pin-tecla:hover { border-color: var(--cyan); }
+.pin-tecla:active { background: var(--violet); }
+.pin-tecla-acao { font-size: 1.1rem; color: var(--yellow); }
+
+.admin-painel-topo {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px;
+}
+.admin-form { display: grid; gap: 6px; }
+.admin-form label { font-weight: 700; margin-top: 10px; }
+.admin-form input {
+  min-height: 48px; padding: 10px 14px; font-size: 1rem; width: 100%;
+  color: var(--ink); background: #0f0a18;
+  border: 2px solid var(--border); border-radius: 10px;
+}
+.admin-form input:focus { border-color: var(--cyan); outline: none; }
+.admin-form-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.admin-form-acoes .btn, .admin-importar-rotulo { min-height: 48px; }
+.admin-importar-rotulo { display: inline-flex; align-items: center; cursor: pointer; }
+.btn-perigo { color: #ff9ec4; border-color: var(--pink); }
+
+.admin-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.admin-video {
+  padding: 14px; background: var(--bg-2);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.admin-video-titulo { font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.admin-video-obs { color: var(--ink-soft); margin: 4px 0 0; overflow-wrap: anywhere; }
+.admin-video-url {
+  color: var(--muted); font-family: var(--font-mono); font-size: .8rem;
+  margin: 6px 0 0; overflow-wrap: anywhere;
+}
+.admin-video-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.admin-video-acoes .btn { min-height: 48px; }
+.admin-player { margin-top: 14px; }
+.admin-player iframe, .admin-player video {
+  width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px;
+  background: #000; display: block;
+}
+
+@media (min-width: 720px) {
+  #view-admin { padding-left: 28px; padding-right: 28px; }
+  .admin-box { padding: 30px 32px; }
+}
+.btn-play-admin, .admin-form button[type="submit"] {
+  background: var(--pink); color: #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.45);
+}
+.btn-play-admin:hover, .admin-form button[type="submit"]:hover { background: #ff4d9c; }
