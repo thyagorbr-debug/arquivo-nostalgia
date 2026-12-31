@@ -1,0 +1,218 @@
+/* ============================================================
+   ARQUIVO NOSTALGIA — app.js
+   Inicialização, estado, eventos e roteamento por hash:
+     #/                → catálogo
+     #/desenho/<id>    → página individual do desenho
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var catalog = window.ArquivoNostalgia.catalog;
+  var search = window.ArquivoNostalgia.search;
+
+  var estado = {
+    desenhos: [],
+    termo: "",
+    decada: "",
+    pais: "",
+    disponibilidade: "",
+    ordenacao: "titulo"
+  };
+
+  var el = {};
+  [
+    "view-home", "view-desenho", "detalhe-conteudo",
+    "campo-busca", "btn-limpar-busca", "form-busca",
+    "filtro-decada", "filtro-pais", "filtro-disponibilidade",
+    "ordenacao", "btn-limpar-filtros",
+    "grid-destaques", "grid-catalogo", "sem-resultados",
+    "resultado-status", "erro-carregamento", "catalogo-subtitulo",
+    "contador-desenhos", "contador-temporadas", "contador-episodios"
+  ].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  /* ---------- renderização da home ---------- */
+
+  function filtrosAtivos() {
+    return Boolean(estado.termo || estado.decada || estado.pais || estado.disponibilidade);
+  }
+
+  function renderizarHome() {
+    var resultados = search.filtrar(estado.desenhos, estado);
+    var destaques = estado.desenhos.filter(function (d) { return d.destaque; });
+
+    el["grid-destaques"].innerHTML = destaques.length
+      ? search.ordenar(destaques, "titulo").map(catalog.cardHTML).join("")
+      : '<p class="empty-state">Nenhum destaque definido ainda.</p>';
+
+    el["grid-catalogo"].innerHTML = resultados.map(catalog.cardHTML).join("");
+    el["sem-resultados"].hidden = resultados.length > 0;
+
+    el["catalogo-subtitulo"].textContent = filtrosAtivos()
+      ? "Resultados para os critérios escolhidos."
+      : "Todos os desenhos catalogados.";
+
+    el["resultado-status"].textContent =
+      resultados.length + (resultados.length === 1 ? " desenho encontrado" : " desenhos encontrados") +
+      (filtrosAtivos() ? " (de " + estado.desenhos.length + " no catálogo)" : "") + ".";
+  }
+
+  function renderizarContadores() {
+    el["contador-desenhos"].textContent = estado.desenhos.length;
+    el["contador-temporadas"].textContent = catalog.contarTemporadas(estado.desenhos);
+    el["contador-episodios"].textContent = catalog.contarEpisodios(estado.desenhos);
+  }
+
+  function montarOpcoesDeFiltro() {
+    var selectPais = el["filtro-pais"];
+    search.paisesDisponiveis(estado.desenhos).forEach(function (pais) {
+      var opcao = document.createElement("option");
+      opcao.value = pais;
+      opcao.textContent = pais;
+      selectPais.appendChild(opcao);
+    });
+
+    var selectStatus = el["filtro-disponibilidade"];
+    /* Ordem fixa e legível; só entram status presentes nos dados. */
+    var ordem = ["completo", "parcial", "episodios_isolados",
+                 "localizado_sem_link_direto", "nao_localizado", "nao_confirmado"];
+    var presentes = search.statusDisponiveis(estado.desenhos);
+    ordem.filter(function (s) { return presentes.indexOf(s) !== -1; })
+      .forEach(function (status) {
+        var opcao = document.createElement("option");
+        opcao.value = status;
+        opcao.textContent = catalog.statusInfo(status).rotulo;
+        selectStatus.appendChild(opcao);
+      });
+  }
+
+  /* ---------- página individual ---------- */
+
+  function renderizarDetalhe(id) {
+    var desenho = estado.desenhos.filter(function (d) { return d.id === id; })[0];
+
+    el["view-home"].hidden = true;
+    el["view-desenho"].hidden = false;
+
+    if (!desenho) {
+      document.title = "Desenho não encontrado — Arquivo Nostalgia";
+      el["detalhe-conteudo"].innerHTML =
+        '<p class="empty-state">Desenho não encontrado neste catálogo. ' +
+        '<a href="#/">Voltar para a página inicial</a>.</p>';
+      return;
+    }
+
+    document.title = (desenho.titulo_brasil || desenho.id) + " — Arquivo Nostalgia";
+    el["detalhe-conteudo"].innerHTML = catalog.detalheHTML(desenho);
+    window.scrollTo(0, 0);
+    var titulo = document.getElementById("detalhe-titulo");
+    if (titulo) {
+      titulo.setAttribute("tabindex", "-1");
+      titulo.focus({ preventScroll: true });
+    }
+  }
+
+  function renderizarCatalogo() {
+    el["view-desenho"].hidden = true;
+    el["view-home"].hidden = false;
+    document.title = "Arquivo Nostalgia — Desenhos Clássicos";
+  }
+
+  /* ---------- roteamento por hash ---------- */
+
+  function aplicarRota() {
+    var hash = window.location.hash || "#/";
+    var casamento = hash.match(/^#\/desenho\/(.+)$/);
+    if (casamento) {
+      renderizarDetalhe(decodeURIComponent(casamento[1]));
+    } else {
+      renderizarCatalogo();
+      /* Âncoras internas (#catalogo, #destaques, #sobre) rolam até a seção. */
+      if (hash.length > 1 && hash !== "#/") {
+        var alvo = document.getElementById(hash.slice(1));
+        if (alvo) alvo.scrollIntoView();
+      }
+    }
+  }
+
+  /* ---------- eventos ---------- */
+
+  function ligarEventos() {
+    el["form-busca"].addEventListener("submit", function (evento) {
+      evento.preventDefault(); /* busca é instantânea, sem recarregar */
+    });
+
+    el["campo-busca"].addEventListener("input", function () {
+      estado.termo = el["campo-busca"].value;
+      el["btn-limpar-busca"].hidden = !estado.termo;
+      renderizarHome();
+    });
+
+    el["btn-limpar-busca"].addEventListener("click", function () {
+      el["campo-busca"].value = "";
+      estado.termo = "";
+      el["btn-limpar-busca"].hidden = true;
+      renderizarHome();
+      el["campo-busca"].focus();
+    });
+
+    el["filtro-decada"].addEventListener("change", function () {
+      estado.decada = el["filtro-decada"].value;
+      renderizarHome();
+    });
+    el["filtro-pais"].addEventListener("change", function () {
+      estado.pais = el["filtro-pais"].value;
+      renderizarHome();
+    });
+    el["filtro-disponibilidade"].addEventListener("change", function () {
+      estado.disponibilidade = el["filtro-disponibilidade"].value;
+      renderizarHome();
+    });
+    el["ordenacao"].addEventListener("change", function () {
+      estado.ordenacao = el["ordenacao"].value;
+      renderizarHome();
+    });
+
+    el["btn-limpar-filtros"].addEventListener("click", function () {
+      estado.termo = estado.decada = estado.pais = estado.disponibilidade = "";
+      estado.ordenacao = "titulo";
+      el["campo-busca"].value = "";
+      el["btn-limpar-busca"].hidden = true;
+      el["filtro-decada"].value = "";
+      el["filtro-pais"].value = "";
+      el["filtro-disponibilidade"].value = "";
+      el["ordenacao"].value = "titulo";
+      renderizarHome();
+    });
+
+    window.addEventListener("hashchange", aplicarRota);
+  }
+
+  /* ---------- erro de carregamento (ex.: abrir via file://) ---------- */
+
+  function mostrarErro(erro) {
+    var caixa = el["erro-carregamento"];
+    caixa.hidden = false;
+    caixa.innerHTML =
+      "<strong>Não foi possível carregar o catálogo</strong> (<code>data/cartoons.json</code>)." +
+      (window.location.protocol === "file:"
+        ? " Você abriu o site direto do arquivo (<code>file://</code>) e o navegador bloqueia a leitura do JSON nesse modo. " +
+          "Sirva a pasta com um servidor local — por exemplo <code>python3 -m http.server</code> — ou acesse pela versão publicada no GitHub Pages."
+        : " Verifique se o arquivo <code>data/cartoons.json</code> existe e está válido. Detalhe técnico: " +
+          catalog.escaparHTML(erro && erro.message ? erro.message : erro));
+    el["resultado-status"].textContent = "Catálogo indisponível no momento.";
+  }
+
+  /* ---------- início ---------- */
+
+  ligarEventos();
+
+  catalog.carregarCatalogo()
+    .then(function (dados) {
+      estado.desenhos = dados.desenhos;
+      montarOpcoesDeFiltro();
+      renderizarContadores();
+      renderizarHome();
+      aplicarRota();
+    })
+    .catch(mostrarErro);
+})();
