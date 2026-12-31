@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arquivo Nostalgia — catálogo de desenhos animados clássicos exibidos na TV brasileira nos anos 80 e 90, com temporadas e episódios localizados no Internet Archive.">
+  <meta name="theme-color" content="#17111f">
+  <title>Arquivo Nostalgia — Desenhos Clássicos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2317111f'/%3E%3Crect x='8' y='14' width='48' height='32' rx='4' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3Cpath d='M24 46l-6 10M40 46l6 10' stroke='%23ff2e88' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='30' r='4' fill='%232ee6c8'/%3E%3Ccircle cx='40' cy='30' r='4' fill='%23ff2e88'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="logo" href="#/" aria-label="Arquivo Nostalgia — página inicial">
+      <span class="logo-tv" aria-hidden="true"><span class="logo-screen">▶</span></span>
+      <span class="logo-text">
+        <strong>ARQUIVO NOSTALGIA</strong>
+        <small>DESENHOS CLÁSSICOS · ANOS 80 &amp; 90</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- ============ VISÃO INICIAL / CATÁLOGO ============ -->
+    <div id="view-home">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero-inner">
+          <p class="hero-kicker"><span class="rec-dot" aria-hidden="true"></span> REC ● TV ABERTA · VHS · LOCADORA</p>
+          <h1 id="hero-titulo">Rebobine a fita.<br><span class="hero-accent">Os desenhos voltaram.</span></h1>
+          <p class="hero-sub">Biblioteca digital dos desenhos animados que marcaram a televisão brasileira
+            nas décadas de 1980 e 1990 — com títulos originais, emissoras, temporadas e episódios
+            localizados no Internet Archive, sem links inventados.</p>
+
+          <form class="search-box" role="search" id="form-busca">
+            <label class="sr-only" for="campo-busca">Buscar desenho, episódio ou temporada</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="campo-busca" type="search" autocomplete="off" enterkeyhint="search"
+                   placeholder="Busque por desenho, título original, episódio…"
+                   aria-describedby="busca-ajuda">
+            <button type="button" id="btn-limpar-busca" class="btn-clear-search" aria-label="Limpar busca" hidden>✕</button>
+          </form>
+          <p id="busca-ajuda" class="search-help">A busca é instantânea: título brasileiro ou original, década, país, temporada e nome do episódio.</p>
+
+          <dl class="counters" aria-label="Indicadores do catálogo">
+            <div class="counter"><dt>Desenhos</dt><dd id="contador-desenhos">—</dd></div>
+            <div class="counter"><dt>Temporadas catalogadas</dt><dd id="contador-temporadas">—</dd></div>
+            <div class="counter"><dt>Episódios catalogados</dt><dd id="contador-episodios">—</dd></div>
+          </dl>
+        </div>
+        <div class="hero-stripes" aria-hidden="true"></div>
+      </section>
+
+      <section class="filters" aria-labelledby="filtros-titulo">
+        <h2 id="filtros-titulo" class="sr-only">Filtros do catálogo</h2>
+        <div class="filter-field">
+          <label for="filtro-decada">Década</label>
+          <select id="filtro-decada">
+            <option value="">Todas</option>
+            <option value="1980">Anos 80</option>
+            <option value="1990">Anos 90</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filtro-pais">País de origem</label>
+          <select id="filtro-pais"><option value="">Todos</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filtro-disponibilidade">Internet Archive</label>
+          <select id="filtro-disponibilidade"><option value="">Qualquer status</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="ordenacao">Ordenar por</label>
+          <select id="ordenacao">
+            <option value="titulo">Título (A–Z)</option>
+            <option value="ano-asc">Ano de estreia (mais antigo)</option>
+            <option value="ano-desc">Ano de estreia (mais recente)</option>
+          </select>
+        </div>
+        <button type="button" id="btn-limpar-filtros" class="btn btn-ghost">Limpar filtros</button>
+      </section>
+
+      <p id="resultado-status" class="result-status" role="status" aria-live="polite"></p>
+      <div id="erro-carregamento" class="alert" role="alert" hidden></div>
+
+      <section id="destaques" class="section" aria-labelledby="destaques-titulo">
+        <div class="section-head">
+          <h2 id="destaques-titulo"><span class="tape-label">★</span> Destaques da locadora</h2>
+          <p>Os clássicos que todo mundo rebobinava.</p>
+        </div>
+        <div id="grid-destaques" class="grid grid-destaques"></div>
+      </section>
+
+      <section id="catalogo" class="section" aria-labelledby="catalogo-titulo">
+        <div class="section-head">
+          <h2 id="catalogo-titulo"><span class="tape-label">▤</span> Catálogo completo</h2>
+          <p id="catalogo-subtitulo">Todos os desenhos catalogados.</p>
+        </div>
+        <div id="grid-catalogo" class="grid"></div>
+        <p id="sem-resultados" class="empty-state" hidden>
+          Nenhum desenho encontrado com esses critérios. Tente outro termo ou limpe os filtros.
+        </p>
+      </section>
+
+      <section id="sobre" class="section about" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo">Sobre o Arquivo Nostalgia</h2>
+        <p>Projeto de preservação e catalogação dos desenhos animados exibidos na TV brasileira
+          entre 1980 e 1999. Cada ficha registra título original e brasileiro, ano, país, estúdio,
+          emissoras no Brasil e — somente quando confirmado — o conteúdo localizado no Internet Archive,
+          organizado por temporada e episódio.</p>
+        <p>Quando um dado não pôde ser confirmado, ele aparece como <strong>“não confirmado”</strong>.
+          Nenhum link, temporada ou episódio é inventado: se nada foi localizado, a ficha diz isso com todas as letras.</p>
+      </section>
+    </div>
+
+    <!-- ============ VISÃO INDIVIDUAL DO DESENHO ============ -->
+    <article id="view-desenho" hidden aria-labelledby="detalhe-titulo">
+      <p class="breadcrumb"><a href="#/" class="btn btn-ghost btn-back">← Voltar ao catálogo</a></p>
+      <div id="detalhe-conteudo"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ARQUIVO NOSTALGIA — DESENHOS CLÁSSICOS</strong></p>
+    <p>Catálogo feito por fãs, sem afiliação com emissoras ou estúdios. Arte dos cards gerada em CSS/SVG —
+      nenhuma capa oficial é reproduzida. Links externos apontam apenas para itens confirmados no Internet Archive.</p>
+    <p class="footer-vhs" aria-hidden="true">▶ PLAY&nbsp;&nbsp;⏪ REW&nbsp;&nbsp;⏸ PAUSE&nbsp;&nbsp;⏹ STOP&nbsp;&nbsp;● REC</p>
+  </footer>
+
+  <noscript>
+    <p class="alert">Este catálogo precisa de JavaScript para carregar os desenhos de <code>data/cartoons.json</code>.</p>
+  </noscript>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
