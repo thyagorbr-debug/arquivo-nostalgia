@@ -13,10 +13,11 @@
      para outro aparelho.
    - A aba "Editar catálogo" guarda overrides locais sobre
      data/cartoons.json (sem alterar o arquivo): home, busca
-     e ficha deste navegador refletem as edições e os links
-     de vídeo de cada desenho, mas o visitante público só vê
-     depois que o dono exportar o catálogo mesclado e mandar
-     publicar o JSON.
+     e ficha deste navegador refletem as edições, os links
+     de vídeo de cada desenho e o link de vídeo de cada
+     episódio (campo video_url do episódio no merge), mas o
+     visitante público só vê depois que o dono exportar o
+     catálogo mesclado e mandar publicar o JSON.
    - Quem tiver acesso ao aparelho desbloqueado pode ver
      os links. Não guarde link sensível aqui.
    ============================================================ */
@@ -115,7 +116,7 @@
   var CAMPOS_EDITAVEIS = [
     "titulo_brasil", "titulo_original", "ano_estreia", "pais",
     "estudio", "emissoras_brasil", "decada_popularidade",
-    "sinopse", "destaque", "videos"
+    "sinopse", "destaque", "videos", "episodios_video"
   ];
   var DECADAS_VALIDAS = ["1980", "1990", "2000"];
 
@@ -189,6 +190,136 @@
     return saida.slice(0, 100);
   }
 
+  /* ---------- link de vídeo POR EPISÓDIO ----------
+     No override local, os links ficam num mapa
+       episodios_video: { "temporada:episodio": url | null }
+     (ex.: { "1:1": "https://youtube.com/watch?v=…" }).
+     null é a lápide que apaga um video_url já publicado no
+     catálogo base. No merge/exportação, cada link vira o campo
+     `video_url` dentro do episódio — o mapa nunca vaza para o
+     JSON publicado. A chave usa os números reais de temporada
+     e episódio (únicos por desenho no catálogo). */
+  var CHAVE_EPISODIO_RE = /^\d+:\d+$/;
+
+  function chaveEpisodio(numeroTemporada, numeroEpisodio) {
+    var t = Number(numeroTemporada), e = Number(numeroEpisodio);
+    if (!Number.isInteger(t) || !Number.isInteger(e) || t < 0 || e < 0) {
+      return null;
+    }
+    return t + ":" + e;
+  }
+
+  /* Sanitiza o mapa: só chaves "T:E", só URL http(s) ou null
+     (lápide). Chaves ordenadas numericamente para o diff ser
+     estável. Mapa vazio vira {} (quem chama decide omitir). */
+  function normalizarLinksEpisodios(mapa) {
+    var saida = {};
+    if (!mapa || typeof mapa !== "object" || Array.isArray(mapa)) return saida;
+    Object.keys(mapa)
+      .filter(function (chave) { return CHAVE_EPISODIO_RE.test(chave); })
+      .sort(function (a, b) {
+        var pa = a.split(":"), pb = b.split(":");
+        return (Number(pa[0]) - Number(pb[0])) ||
+          (Number(pa[1]) - Number(pb[1]));
+      })
+      .slice(0, 2000)
+      .forEach(function (chave) {
+        if (mapa[chave] === null) { saida[chave] = null; return; }
+        var url = urlValida(mapa[chave]);
+        if (url) saida[chave] = url;
+      });
+    return saida;
+  }
+
+  /* Mapa "T:E" -> url a partir dos video_url de um desenho
+     (base publicado, importado ou já mesclado). */
+  function linksEpisodiosDeDesenho(desenho) {
+    var mapa = {};
+    (desenho && Array.isArray(desenho.temporadas)
+      ? desenho.temporadas : []).forEach(function (temporada) {
+      (temporada && Array.isArray(temporada.episodios)
+        ? temporada.episodios : []).forEach(function (episodio) {
+        var chave = episodio &&
+          chaveEpisodio(temporada.numero, episodio.numero);
+        var url = episodio && urlValida(episodio.video_url);
+        if (chave && url) mapa[chave] = url;
+      });
+    });
+    return normalizarLinksEpisodios(mapa);
+  }
+
+  function contarLinksEpisodios(desenho) {
+    return Object.keys(linksEpisodiosDeDesenho(desenho)).length;
+  }
+
+  /* Diff do mapa novo contra o desenho base: link novo/alterado
+     entra com a URL; link que existia no base e sumiu entra
+     como null (lápide); igual ao base não entra. */
+  function diferencaLinksEpisodios(desenhoBase, mapaNovo) {
+    var antes = linksEpisodiosDeDesenho(desenhoBase);
+    var depois = normalizarLinksEpisodios(mapaNovo);
+    var diff = {};
+    Object.keys(depois).forEach(function (chave) {
+      if (depois[chave] === null) {
+        if (antes[chave]) diff[chave] = null;
+      } else if (antes[chave] !== depois[chave]) {
+        diff[chave] = depois[chave];
+      }
+    });
+    Object.keys(antes).forEach(function (chave) {
+      if (!(chave in depois)) diff[chave] = null;
+    });
+    return normalizarLinksEpisodios(diff);
+  }
+
+  /* Aplica o mapa sobre um desenho (já clonado): grava/apaga
+     video_url em cada episódio correspondente. */
+  function aplicarLinksEpisodios(desenho, mapaBruto) {
+    var mapa = normalizarLinksEpisodios(mapaBruto);
+    (desenho && Array.isArray(desenho.temporadas)
+      ? desenho.temporadas : []).forEach(function (temporada) {
+      (temporada && Array.isArray(temporada.episodios)
+        ? temporada.episodios : []).forEach(function (episodio) {
+        if (!episodio || typeof episodio !== "object") return;
+        /* video_url inválido vindo do JSON nunca é exibido */
+        if ("video_url" in episodio && !urlValida(episodio.video_url)) {
+          delete episodio.video_url;
+        }
+        var chave = chaveEpisodio(temporada.numero, episodio.numero);
+        if (chave && chave in mapa) {
+          if (mapa[chave]) episodio.video_url = mapa[chave];
+          else delete episodio.video_url;
+        }
+      });
+    });
+    return desenho;
+  }
+
+  /* Busca de episódio no admin: sem acento, por nome original/
+     traduzido, número, "t1e1" ou "temporada 1 episodio 1". */
+  function normalizarBusca(texto) {
+    return String(texto == null ? "" : texto)
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim();
+  }
+
+  function episodioCorrespondeBusca(temporada, episodio, termo) {
+    var consulta = normalizarBusca(termo);
+    if (!consulta) return true;
+    if (!episodio) return false;
+    var t = temporada ? temporada.numero : null;
+    var texto = normalizarBusca([
+      episodio.nome_original, episodio.nome_traduzido, episodio.ano,
+      "episodio " + episodio.numero,
+      "temporada " + t + " episodio " + episodio.numero,
+      "t" + t + "e" + episodio.numero,
+      temporada && temporada.nome_temporada
+    ].filter(Boolean).join(" | "));
+    return consulta.split(/\s+/).every(function (palavra) {
+      return texto.indexOf(palavra) !== -1;
+    });
+  }
+
   /* Sanitiza os campos editáveis presentes em `obj`.
      Retorna só as chaves presentes e válidas (override parcial);
      campo presente mas inválido é omitido. */
@@ -218,6 +349,10 @@
     if ("sinopse" in obj) campos.sinopse = textoLimpo(obj.sinopse, 2000);
     if ("destaque" in obj) campos.destaque = obj.destaque === true;
     if ("videos" in obj) campos.videos = normalizarVideosDesenho(obj.videos);
+    if ("episodios_video" in obj) {
+      var links = normalizarLinksEpisodios(obj.episodios_video);
+      if (Object.keys(links).length) campos.episodios_video = links;
+    }
     return campos;
   }
 
@@ -250,11 +385,20 @@
   function extrairCamposEditaveis(desenho) {
     var bruto = {};
     CAMPOS_EDITAVEIS.forEach(function (campo) {
+      /* episodios_video não é campo do desenho: deriva dos
+         video_url dos episódios (base/importado/mesclado). */
+      if (campo === "episodios_video") {
+        bruto[campo] = linksEpisodiosDeDesenho(desenho);
+        return;
+      }
       bruto[campo] = desenho && campo in desenho ? desenho[campo]
         : (campo === "videos" || campo === "emissoras_brasil" ? []
           : campo === "destaque" ? false : null);
     });
     var campos = normalizarCamposEditaveis(bruto);
+    /* Mapa presente mesmo vazio: importação que removeu todos
+       os links precisa gerar as lápides no diff. */
+    campos.episodios_video = bruto.episodios_video;
     /* titulo_brasil ausente no base não pode sumir do diff */
     if (!campos.titulo_brasil && desenho && desenho.titulo_brasil) {
       campos.titulo_brasil = String(desenho.titulo_brasil);
@@ -262,11 +406,23 @@
     return campos;
   }
 
-  /* Só os campos que mudaram em relação ao desenho base. */
+  /* Só os campos que mudaram em relação ao desenho base.
+     episodios_video tem diff próprio (com lápide null para
+     link publicado que foi removido). */
   function diferencaDeCampos(desenhoBase, camposNovos) {
     var antes = extrairCamposEditaveis(desenhoBase);
     var diff = {};
     CAMPOS_EDITAVEIS.forEach(function (campo) {
+      if (campo === "episodios_video") {
+        if (campo in camposNovos) {
+          var diffLinks = diferencaLinksEpisodios(desenhoBase,
+            camposNovos.episodios_video);
+          if (Object.keys(diffLinks).length) {
+            diff.episodios_video = diffLinks;
+          }
+        }
+        return;
+      }
       if (JSON.stringify(antes[campo] == null ? null : antes[campo]) !==
           JSON.stringify(camposNovos[campo] == null ? null : camposNovos[campo])) {
         diff[campo] = clonarJSON(camposNovos[campo]);
@@ -302,6 +458,10 @@
           "disponibilidade no Internet Archive ainda não pesquisada." };
     }
     if (!Array.isArray(desenho.temporadas)) desenho.temporadas = [];
+    /* video_url de episódio: só http(s) sobrevive; o mapa
+       episodios_video (se vier) é aplicado e não fica no desenho. */
+    aplicarLinksEpisodios(desenho, obj.episodios_video);
+    delete desenho.episodios_video;
     ["temporadas_total", "episodios_total"].forEach(function (campo) {
       var total = desenho[campo] == null || desenho[campo] === ""
         ? null : Number(desenho[campo]);
@@ -342,12 +502,18 @@
       .map(function (desenho) {
         var copia = clonarJSON(desenho);
         idsBase[copia.id] = true;
+        delete copia.episodios_video; /* mapa interno, nunca campo */
         var override = edicoes.overrides[copia.id];
         if (override) {
           Object.keys(override).forEach(function (campo) {
+            if (campo === "episodios_video") return;
             copia[campo] = clonarJSON(override[campo]);
           });
+          /* Links por episódio viram video_url no episódio. */
+          aplicarLinksEpisodios(copia, override.episodios_video);
           copia._editadoLocal = true;
+        } else {
+          aplicarLinksEpisodios(copia, null); /* sanitiza video_url do base */
         }
         return copia;
       });
@@ -393,10 +559,78 @@
     return { edicoes: edicoes, relatorio: relatorio };
   }
 
+  /* Salva/limpa o link de UM episódio nas edições locais.
+     url null/"" limpa. Desenho do base: recalcula o diff
+     episodios_video contra o base (preservando os demais
+     campos do override). Desenho adicionado: grava direto no
+     video_url do episódio. Retorna {ok, edicoes} ou {ok:false, erro}. */
+  function aplicarLinkEpisodioEdicoes(edicoesBrutas, desenhosBase,
+                                      desenhoId, chave, urlBruta) {
+    if (!CHAVE_EPISODIO_RE.test(chave || "")) {
+      return { ok: false, erro: "Episódio inválido." };
+    }
+    var limpando = urlBruta === null || urlBruta === undefined ||
+      (typeof urlBruta === "string" && !urlBruta.trim());
+    var url = limpando ? null : urlValida(urlBruta);
+    if (!limpando && !url) {
+      return { ok: false, erro: "Link inválido: cole um endereço " +
+        "http:// ou https:// completo (YouTube, Vimeo ou .mp4/.webm)." };
+    }
+    var edicoes = normalizarEdicoes(edicoesBrutas);
+    var partes = chave.split(":");
+    var numTemporada = Number(partes[0]), numEpisodio = Number(partes[1]);
+
+    function episodioExiste(desenho) {
+      return (desenho && Array.isArray(desenho.temporadas)
+        ? desenho.temporadas : []).some(function (temporada) {
+        return temporada && Number(temporada.numero) === numTemporada &&
+          (Array.isArray(temporada.episodios) ? temporada.episodios : [])
+            .some(function (ep) {
+              return ep && Number(ep.numero) === numEpisodio;
+            });
+      });
+    }
+
+    var adicionado = null;
+    edicoes.adicionados.forEach(function (d) {
+      if (d.id === desenhoId) adicionado = d;
+    });
+    if (adicionado) {
+      if (!episodioExiste(adicionado)) {
+        return { ok: false, erro: "Episódio não encontrado neste desenho." };
+      }
+      var mapaAdicionado = {};
+      mapaAdicionado[chave] = url;
+      aplicarLinksEpisodios(adicionado, mapaAdicionado);
+      return { ok: true, edicoes: normalizarEdicoes(edicoes) };
+    }
+
+    var base = (Array.isArray(desenhosBase) ? desenhosBase : [])
+      .filter(function (d) { return d && d.id === desenhoId; })[0];
+    if (!base) return { ok: false, erro: "Desenho não encontrado." };
+    if (!episodioExiste(base)) {
+      return { ok: false, erro: "Episódio não encontrado neste desenho." };
+    }
+    /* Mapa atual mesclado (base + override) com a alteração. */
+    var mesclado = aplicarEdicoes([base], edicoes)[0];
+    var mapaAtual = linksEpisodiosDeDesenho(mesclado);
+    if (url) mapaAtual[chave] = url;
+    else delete mapaAtual[chave];
+    var diffLinks = diferencaLinksEpisodios(base, mapaAtual);
+    var override = edicoes.overrides[desenhoId] || {};
+    if (Object.keys(diffLinks).length) override.episodios_video = diffLinks;
+    else delete override.episodios_video;
+    if (Object.keys(override).length) edicoes.overrides[desenhoId] = override;
+    else delete edicoes.overrides[desenhoId];
+    return { ok: true, edicoes: normalizarEdicoes(edicoes) };
+  }
+
   function semFlagsLocais(desenho) {
     var copia = clonarJSON(desenho);
     Object.keys(copia).forEach(function (chave) {
-      if (chave.charAt(0) === "_") delete copia[chave];
+      if (chave.charAt(0) === "_" || chave === "episodios_video") {
+        delete copia[chave];
+      }
     });
     return copia;
   }
@@ -428,7 +662,15 @@
     normalizarEdicoes: normalizarEdicoes,
     aplicarEdicoes: aplicarEdicoes,
     edicoesDeCatalogoImportado: edicoesDeCatalogoImportado,
-    catalogoParaExportar: catalogoParaExportar
+    catalogoParaExportar: catalogoParaExportar,
+    chaveEpisodio: chaveEpisodio,
+    normalizarLinksEpisodios: normalizarLinksEpisodios,
+    linksEpisodiosDeDesenho: linksEpisodiosDeDesenho,
+    contarLinksEpisodios: contarLinksEpisodios,
+    diferencaLinksEpisodios: diferencaLinksEpisodios,
+    aplicarLinksEpisodios: aplicarLinksEpisodios,
+    aplicarLinkEpisodioEdicoes: aplicarLinkEpisodioEdicoes,
+    episodioCorrespondeBusca: episodioCorrespondeBusca
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return; /* Node: só as funções puras */
@@ -473,6 +715,12 @@
   api.lerEdicoes = lerEdicoes;
   api.aplicarEdicoesLocais = function (desenhosBase) {
     return aplicarEdicoes(desenhosBase, lerEdicoes());
+  };
+  /* Para a ficha mostrar o atalho "adicionar vídeo" só com o
+     admin desbloqueado nesta sessão. */
+  api.adminDesbloqueado = function () {
+    try { return global.sessionStorage.getItem(CHAVE_SESSAO) === "1"; }
+    catch (e) { return false; }
   };
 
   function novoId() {
@@ -531,7 +779,8 @@
   var AVISO_CATALOGO =
     '<div class="admin-aviso" role="note">' +
     "<strong>Edições só neste navegador:</strong> o que você editar aqui " +
-    "(dados e links de vídeo de cada desenho) vale para a home, a busca e " +
+    "(dados, links de vídeo do desenho e link de vídeo de cada episódio) " +
+    "vale para a home, a busca e " +
     "as fichas <em>neste aparelho</em>. O visitante público continua vendo " +
     "o catálogo publicado, sem as suas edições. Para publicar: use " +
     "<strong>Exportar catálogo editado</strong>, guarde o JSON e mande " +
@@ -549,6 +798,10 @@
     catalogoErro: "",
     editandoDesenhoId: null,
     desenhoNovo: false,
+    buscaEpisodio: "",
+    temporadasAbertas: {}, /* "desenhoId:T" -> true (render preguiçoso) */
+    episodioAlvo: null, /* {desenhoId, temporada, episodio} via ficha */
+    alvoFocado: false,
     mensagem: "",
     erro: ""
   };
@@ -665,7 +918,10 @@
           desenhos: dados && Array.isArray(dados.desenhos) ? dados.desenhos : []
         };
         estado.catalogoCarregando = false;
-        if (estado.modo === "painel" && estado.aba === "catalogo") renderizar(false);
+        if (estado.modo === "painel" && estado.aba === "catalogo") {
+          renderizar(false);
+          focarEpisodioAlvo();
+        }
       })
       .catch(function (erro) {
         estado.catalogoCarregando = false;
@@ -701,6 +957,181 @@
       '<button type="button" class="btn btn-ghost btn-perigo" ' +
         'data-catalogo-remover-video aria-label="Remover este link de vídeo">Remover</button>' +
       "</div>";
+  }
+
+  /* ---------- editor: link de vídeo por episódio ----------
+     Temporadas recolhíveis com render preguiçoso: os campos de
+     uma temporada só entram no DOM quando ela é aberta (ou
+     quando a busca encontra episódios) — desenho com 291
+     episódios não renderiza 291 campos de uma vez no celular.
+     Salvar é por episódio, na hora, sem recarregar nem perder
+     o que foi digitado no resto do editor. */
+  var LIMITE_RESULTADOS_EPISODIOS = 60;
+
+  function tituloTemporadaAdmin(temporada) {
+    var nome = temporada && typeof temporada.nome_temporada === "string" &&
+      temporada.nome_temporada.trim() ? temporada.nome_temporada.trim() : null;
+    return temporada && temporada.numero != null
+      ? "Temporada " + temporada.numero + (nome ? " — " + nome : "")
+      : (nome || "Temporada");
+  }
+
+  function linhaEpisodioAdminHTML(desenho, temporada, episodio) {
+    var chave = chaveEpisodio(temporada.numero, episodio.numero);
+    var url = urlValida(episodio.video_url);
+    var nome = episodio.nome_original || "Episódio sem título confirmado";
+    var alvo = estado.episodioAlvo &&
+      estado.episodioAlvo.desenhoId === desenho.id &&
+      Number(estado.episodioAlvo.temporada) === Number(temporada.numero) &&
+      Number(estado.episodioAlvo.episodio) === Number(episodio.numero);
+    var rotuloEp = "Temporada " + temporada.numero +
+      ", episódio " + episodio.numero + " — " + nome;
+    return '<div class="admin-episodio-linha' +
+        (alvo ? " admin-episodio-alvo" : "") +
+        '" data-episodio-linha="' + escaparHTML(chave) + '">' +
+      '<p class="admin-episodio-nome">' +
+        '<span class="admin-episodio-num">T' + escaparHTML(temporada.numero) +
+          "E" + escaparHTML(episodio.numero) + "</span> " +
+        escaparHTML(nome) +
+        (episodio.nome_traduzido
+          ? ' <span class="admin-episodio-traduzido">(' +
+            escaparHTML(episodio.nome_traduzido) + ")</span>" : "") +
+        (episodio.ano
+          ? ' <span class="admin-episodio-ano">' +
+            escaparHTML(episodio.ano) + "</span>" : "") +
+        ' <span class="admin-selo" data-episodio-selo' +
+          (url ? "" : " hidden") + ">com link</span>" +
+      "</p>" +
+      '<label class="sr-only" for="episodio-url-' + escaparHTML(chave) +
+        '">Link do vídeo de ' + escaparHTML(rotuloEp) + "</label>" +
+      '<input id="episodio-url-' + escaparHTML(chave) +
+        '" data-episodio-url type="url" inputmode="url" autocomplete="off" ' +
+        'placeholder="Cole o link do YouTube/Vimeo/MP4 deste episódio" ' +
+        'value="' + escaparHTML(url || "") + '">' +
+      '<div class="admin-episodio-acoes">' +
+        '<button type="button" class="btn" data-episodio-salvar="' +
+          escaparHTML(chave) + '" aria-label="Salvar link do vídeo de ' +
+          escaparHTML(rotuloEp) + '">Salvar link</button>' +
+        '<button type="button" class="btn btn-ghost btn-perigo" ' +
+          'data-episodio-limpar="' + escaparHTML(chave) + '"' +
+          (url ? "" : " hidden") +
+          ' aria-label="Limpar link do vídeo de ' +
+          escaparHTML(rotuloEp) + '">Limpar link</button>' +
+      "</div>" +
+      '<p class="admin-episodio-msg" data-episodio-msg role="status" hidden></p>' +
+      "</div>";
+  }
+
+  function episodiosOrdenados(temporada) {
+    return (Array.isArray(temporada.episodios) ? temporada.episodios : [])
+      .slice()
+      .sort(function (a, b) { return (a.numero || 0) - (b.numero || 0); });
+  }
+
+  function corpoTemporadaAdminHTML(desenho, temporada) {
+    var episodios = episodiosOrdenados(temporada);
+    if (!episodios.length) {
+      return '<p class="empty-state season-empty">' +
+        "Nenhum episódio catalogado nesta temporada.</p>";
+    }
+    return episodios.map(function (episodio) {
+      return linhaEpisodioAdminHTML(desenho, temporada, episodio);
+    }).join("");
+  }
+
+  function resultadosBuscaEpisodiosHTML(desenho, termo) {
+    var encontrados = [];
+    (Array.isArray(desenho.temporadas) ? desenho.temporadas : [])
+      .forEach(function (temporada) {
+        episodiosOrdenados(temporada).forEach(function (episodio) {
+          if (episodioCorrespondeBusca(temporada, episodio, termo)) {
+            encontrados.push({ temporada: temporada, episodio: episodio });
+          }
+        });
+      });
+    if (!encontrados.length) {
+      return '<p class="empty-state">Nenhum episódio encontrado para “' +
+        escaparHTML(termo) + "”. Confira o nome ou limpe a busca.</p>";
+    }
+    var exibidos = encontrados.slice(0, LIMITE_RESULTADOS_EPISODIOS);
+    return '<p class="admin-ajuda admin-editor-ajuda" role="status">' +
+        encontrados.length + " episódio(s) encontrado(s)" +
+        (encontrados.length > exibidos.length
+          ? " — mostrando os primeiros " + exibidos.length +
+            "; refine a busca para ver os demais" : "") + ".</p>" +
+      exibidos.map(function (item) {
+        return linhaEpisodioAdminHTML(desenho, item.temporada, item.episodio);
+      }).join("");
+  }
+
+  function secaoEpisodiosHTML(desenho) {
+    var cabecalho = '<h3 id="admin-episodios-titulo">' +
+      "Episódios — links de vídeo</h3>";
+    if (!desenho) {
+      return cabecalho +
+        '<p class="admin-ajuda admin-editor-ajuda">Salve o desenho novo ' +
+        "primeiro; os episódios catalogados dele ganham campo de link aqui.</p>";
+    }
+    var temporadas = (Array.isArray(desenho.temporadas)
+      ? desenho.temporadas : []).slice()
+      .sort(function (a, b) { return (a.numero || 0) - (b.numero || 0); });
+    if (!temporadas.length) {
+      return cabecalho +
+        '<p class="admin-ajuda admin-editor-ajuda">Este desenho ainda não ' +
+        "tem temporadas/episódios catalogados, então não há episódio para " +
+        "receber link.</p>";
+    }
+    var totalEpisodios = temporadas.reduce(function (total, t) {
+      return total + (Array.isArray(t.episodios) ? t.episodios.length : 0);
+    }, 0);
+    var comLink = contarLinksEpisodios(desenho);
+    var buscando = Boolean(estado.buscaEpisodio.trim());
+
+    var html = '<div id="admin-episodios-secao">' + cabecalho +
+      '<p class="admin-ajuda admin-editor-ajuda">Cole o link do vídeo ' +
+      "<strong>de cada episódio</strong> (YouTube, Vimeo ou .mp4/.webm) e " +
+      "toque em <strong>Salvar link</strong> na linha dele — salva na hora, " +
+      "só neste navegador. Na ficha, o episódio ganha o botão " +
+      "“▶ Assistir”. <span data-episodios-contador>" + comLink + " de " +
+      totalEpisodios + " episódio(s) com link.</span></p>" +
+      '<label for="admin-busca-episodio">Buscar episódio pelo nome</label>' +
+      '<input id="admin-busca-episodio" type="search" autocomplete="off" ' +
+        'placeholder="Ex.: Monkey See, Doggie Do" ' +
+        'value="' + escaparHTML(estado.buscaEpisodio) + '">' +
+      '<div data-episodios-resultados>' +
+        (buscando
+          ? resultadosBuscaEpisodiosHTML(desenho, estado.buscaEpisodio) : "") +
+      "</div>" +
+      '<div data-episodios-temporadas' + (buscando ? " hidden" : "") + ">";
+
+    temporadas.forEach(function (temporada) {
+      var chaveAberta = desenho.id + ":" + temporada.numero;
+      var aberta = Boolean(estado.temporadasAbertas[chaveAberta]) ||
+        Boolean(estado.episodioAlvo &&
+          estado.episodioAlvo.desenhoId === desenho.id &&
+          Number(estado.episodioAlvo.temporada) === Number(temporada.numero));
+      var episodios = episodiosOrdenados(temporada);
+      var comLinkTemporada = episodios.filter(function (ep) {
+        return urlValida(ep.video_url);
+      }).length;
+      html += '<details class="season admin-temporada" ' +
+          'data-temporada-numero="' + escaparHTML(temporada.numero) + '"' +
+          (aberta ? " open" : "") + ">" +
+        '<summary class="season-head">' +
+          '<span class="season-title">' +
+            escaparHTML(tituloTemporadaAdmin(temporada)) + "</span>" +
+          '<span class="season-count">' + episodios.length +
+            (episodios.length === 1 ? " episódio" : " episódios") +
+            ' · <span data-temporada-com-link>' + comLinkTemporada +
+            " com link</span></span>" +
+        "</summary>" +
+        '<div class="admin-temporada-corpo" data-temporada-corpo="' +
+          escaparHTML(temporada.numero) + '">' +
+          (aberta ? corpoTemporadaAdminHTML(desenho, temporada) : "") +
+        "</div></details>";
+    });
+
+    return html + "</div></div>";
   }
 
   function editorDesenhoHTML() {
@@ -742,6 +1173,12 @@
             : temOverride ? " · com edição local" : " · catálogo publicado") +
           "</p>"
         : '<p class="admin-ajuda admin-editor-id">O id (endereço da ficha) é gerado do título ao salvar.</p>') +
+      (desenho && Array.isArray(desenho.temporadas) && desenho.temporadas.length
+        ? '<div class="admin-form-acoes">' +
+          '<button type="button" class="btn" data-catalogo-acao="ir-episodios">' +
+          "▶ Links de vídeo dos episódios (" +
+          contarLinksEpisodios(desenho) + " com link)</button></div>"
+        : "") +
       campoTexto("desenho-titulo-brasil", "Título no Brasil *",
         campos.titulo_brasil, 'required maxlength="200"') +
       campoTexto("desenho-titulo-original", "Título original",
@@ -770,9 +1207,11 @@
         '<input id="desenho-destaque" type="checkbox"' +
           (campos.destaque ? " checked" : "") + "> Destaque na página inicial</label>" +
 
-      "<h3>Links de vídeo deste desenho</h3>" +
-      '<p class="admin-ajuda admin-editor-ajuda">Seus vídeos pessoais ou do YouTube/Vimeo/MP4. ' +
-      "Aparecem na ficha do desenho, na seção “Vídeos”, com play aqui mesmo.</p>" +
+      "<h3>Links de vídeo do desenho (geral)</h3>" +
+      '<p class="admin-ajuda admin-editor-ajuda">Seus vídeos pessoais ou do YouTube/Vimeo/MP4 ' +
+      "do desenho como um todo. Aparecem na ficha, na seção “Vídeos”, com play " +
+      "aqui mesmo. Para link <strong>por episódio</strong>, use a seção " +
+      "“Episódios — links de vídeo” logo abaixo.</p>" +
       '<div id="desenho-videos-linhas">' +
         (campos.videos && campos.videos.length
           ? campos.videos.map(linhaVideoDesenhoHTML).join("")
@@ -781,6 +1220,8 @@
       '<div class="admin-form-acoes">' +
         '<button type="button" class="btn btn-ghost" data-catalogo-acao="adicionar-video">＋ Adicionar link de vídeo</button>' +
       "</div>" +
+
+      secaoEpisodiosHTML(desenho) +
 
       '<div class="admin-form-acoes">' +
         '<button type="submit" class="btn">' +
@@ -847,6 +1288,12 @@
         if (qtdVideos) {
           selos += '<span class="admin-selo">' + qtdVideos +
             (qtdVideos === 1 ? " vídeo" : " vídeos") + "</span>";
+        }
+        var qtdEpisodiosComLink = contarLinksEpisodios(desenho);
+        if (qtdEpisodiosComLink) {
+          selos += '<span class="admin-selo">' + qtdEpisodiosComLink +
+            (qtdEpisodiosComLink === 1
+              ? " episódio com link" : " episódios com link") + "</span>";
         }
         return '<li class="admin-video admin-desenho-item">' +
           '<div class="admin-video-info">' +
@@ -967,7 +1414,8 @@
     estado.digitado = "";
     estado.mensagem = mensagem || "";
     if (modo === "painel" && estado.aba === "catalogo") carregarCatalogoBase();
-    renderizar(true);
+    renderizar(!estado.episodioAlvo);
+    focarEpisodioAlvo();
   }
 
   /* ---------- fluxo do PIN ---------- */
@@ -1295,6 +1743,12 @@
         var base = desenhosBase().filter(function (d) { return d.id === id; })[0];
         if (!base) return;
         var diff = diferencaDeCampos(base, campos);
+        /* Links por episódio são salvos à parte, linha a linha:
+           salvar o desenho nunca apaga o que já foi salvo neles. */
+        var overrideAtual = edicoes.overrides[id];
+        if (overrideAtual && overrideAtual.episodios_video) {
+          diff.episodios_video = overrideAtual.episodios_video;
+        }
         if (Object.keys(diff).length) {
           edicoes.overrides[id] = diff;
           estado.mensagem = '"' + campos.titulo_brasil +
@@ -1309,6 +1763,96 @@
     }
     estado.erro = "";
     renderizar(false);
+  }
+
+  /* Salva/limpa o link de um episódio sem renderizar de novo:
+     atualiza só a linha (selo, botão limpar, mensagem) e os
+     contadores — o resto do editor mantém o que foi digitado. */
+  function mensagemLinhaEpisodio(linha, texto, ehErro) {
+    if (!linha || !linha.querySelector) return;
+    var msg = linha.querySelector("[data-episodio-msg]");
+    if (!msg) return;
+    msg.textContent = texto;
+    msg.hidden = !texto;
+    msg.className = "admin-episodio-msg" + (ehErro ? " admin-episodio-msg-erro" : "");
+  }
+
+  function atualizarContadoresEpisodios() {
+    var desenho = desenhosMesclados().filter(function (d) {
+      return d.id === estado.editandoDesenhoId;
+    })[0];
+    if (!desenho) return;
+    var total = (Array.isArray(desenho.temporadas) ? desenho.temporadas : [])
+      .reduce(function (soma, t) {
+        return soma + (Array.isArray(t.episodios) ? t.episodios.length : 0);
+      }, 0);
+    var contador = document.querySelector("[data-episodios-contador]");
+    if (contador) {
+      contador.textContent = contarLinksEpisodios(desenho) + " de " +
+        total + " episódio(s) com link.";
+    }
+    document.querySelectorAll("[data-temporada-numero]").forEach(
+      function (details) {
+        var numero = Number(details.getAttribute("data-temporada-numero"));
+        var temporada = (desenho.temporadas || []).filter(function (t) {
+          return Number(t.numero) === numero;
+        })[0];
+        var selo = details.querySelector("[data-temporada-com-link]");
+        if (temporada && selo) {
+          selo.textContent = episodiosOrdenados(temporada).filter(
+            function (ep) { return urlValida(ep.video_url); }).length +
+            " com link";
+        }
+      });
+  }
+
+  function salvarLinkEpisodio(chave, linha, limpar) {
+    var desenhoId = estado.editandoDesenhoId;
+    if (!desenhoId || !linha) return;
+    var campo = linha.querySelector("[data-episodio-url]");
+    var valor = limpar ? null : (campo ? campo.value : "");
+    if (!limpar && !(valor && valor.trim())) {
+      mensagemLinhaEpisodio(linha,
+        "Cole o link do vídeo deste episódio e toque em Salvar link. " +
+        "Para tirar um link já salvo, use Limpar link.", true);
+      if (campo) campo.focus();
+      return;
+    }
+    var resultado = aplicarLinkEpisodioEdicoes(
+      lerEdicoes(), desenhosBase(), desenhoId, chave, valor);
+    if (!resultado.ok) {
+      mensagemLinhaEpisodio(linha, resultado.erro, true);
+      if (campo) campo.focus();
+      return;
+    }
+    gravarEdicoes(resultado.edicoes);
+    var urlSalva = limpar ? null : urlValida(valor);
+    if (campo) campo.value = urlSalva || "";
+    var selo = linha.querySelector("[data-episodio-selo]");
+    if (selo) selo.hidden = !urlSalva;
+    var botaoLimpar = linha.querySelector("[data-episodio-limpar]");
+    if (botaoLimpar) botaoLimpar.hidden = !urlSalva;
+    mensagemLinhaEpisodio(linha, limpar
+      ? "Link removido deste episódio (só neste navegador)."
+      : "Link salvo neste navegador. Na ficha, este episódio já " +
+        "mostra o botão ▶ Assistir.", false);
+    atualizarContadoresEpisodios();
+  }
+
+  /* Veio da ficha ("＋ adicionar vídeo"): rola até a linha do
+     episódio e foca o campo de link, uma única vez. */
+  function focarEpisodioAlvo() {
+    if (!estado.episodioAlvo || estado.alvoFocado ||
+        estado.modo !== "painel") return;
+    var chave = chaveEpisodio(estado.episodioAlvo.temporada,
+      estado.episodioAlvo.episodio);
+    if (!chave) return;
+    var campo = document.querySelector(
+      '[data-episodio-linha="' + chave + '"] [data-episodio-url]');
+    if (!campo) return; /* catálogo ainda carregando: tenta depois */
+    estado.alvoFocado = true;
+    campo.scrollIntoView({ block: "center" });
+    campo.focus({ preventScroll: true });
   }
 
   function ligarEventosPainel() {
@@ -1383,6 +1927,8 @@
       if (editarDesenho) {
         estado.editandoDesenhoId = editarDesenho.getAttribute("data-catalogo-editar");
         estado.desenhoNovo = false;
+        estado.buscaEpisodio = "";
+        estado.episodioAlvo = null;
         estado.erro = ""; estado.mensagem = "";
         renderizar(false);
         var campoTitulo = document.getElementById("desenho-titulo-brasil");
@@ -1390,6 +1936,24 @@
           campoTitulo.scrollIntoView({ block: "center" });
           campoTitulo.focus({ preventScroll: true });
         }
+        return;
+      }
+
+      var salvarEpisodio = evento.target.closest
+        ? evento.target.closest("[data-episodio-salvar]") : null;
+      if (salvarEpisodio) {
+        salvarLinkEpisodio(
+          salvarEpisodio.getAttribute("data-episodio-salvar"),
+          salvarEpisodio.closest("[data-episodio-linha]"), false);
+        return;
+      }
+
+      var limparEpisodio = evento.target.closest
+        ? evento.target.closest("[data-episodio-limpar]") : null;
+      if (limparEpisodio) {
+        salvarLinkEpisodio(
+          limparEpisodio.getAttribute("data-episodio-limpar"),
+          limparEpisodio.closest("[data-episodio-linha]"), true);
         return;
       }
 
@@ -1412,9 +1976,16 @@
       if (acaoCatalogo) {
         var nomeCatalogo = acaoCatalogo.getAttribute("data-catalogo-acao");
         estado.erro = "";
-        if (nomeCatalogo === "novo") {
+        if (nomeCatalogo === "ir-episodios") {
+          var secao = document.getElementById("admin-episodios-secao");
+          if (secao) secao.scrollIntoView({ block: "start" });
+          var busca = document.getElementById("admin-busca-episodio");
+          if (busca) busca.focus({ preventScroll: true });
+        } else if (nomeCatalogo === "novo") {
           estado.desenhoNovo = true;
           estado.editandoDesenhoId = null;
+          estado.buscaEpisodio = "";
+          estado.episodioAlvo = null;
           estado.mensagem = "";
           renderizar(false);
           var campoNovo = document.getElementById("desenho-titulo-brasil");
@@ -1422,6 +1993,8 @@
         } else if (nomeCatalogo === "cancelar") {
           estado.desenhoNovo = false;
           estado.editandoDesenhoId = null;
+          estado.buscaEpisodio = "";
+          estado.episodioAlvo = null;
           estado.mensagem = "";
           renderizar(false);
         } else if (nomeCatalogo === "adicionar-video") {
@@ -1570,6 +2143,61 @@
       }
     });
 
+    /* Busca de episódio: atualiza só os resultados (sem
+       renderizar a página e perder o foco do campo). */
+    alvo.addEventListener("input", function (evento) {
+      if (evento.target.id !== "admin-busca-episodio") return;
+      estado.buscaEpisodio = evento.target.value;
+      var desenho = desenhosMesclados().filter(function (d) {
+        return d.id === estado.editandoDesenhoId;
+      })[0];
+      var resultados = document.querySelector("[data-episodios-resultados]");
+      var temporadas = document.querySelector("[data-episodios-temporadas]");
+      var buscando = Boolean(estado.buscaEpisodio.trim());
+      if (resultados) {
+        resultados.innerHTML = buscando && desenho
+          ? resultadosBuscaEpisodiosHTML(desenho, estado.buscaEpisodio) : "";
+      }
+      if (temporadas) temporadas.hidden = buscando;
+    });
+
+    /* Temporada aberta pela primeira vez: renderiza os campos
+       dela só agora (preguiçoso) e lembra que ficou aberta. */
+    alvo.addEventListener("toggle", function (evento) {
+      var details = evento.target;
+      if (!details || !details.getAttribute ||
+          !details.hasAttribute("data-temporada-numero")) return;
+      var numero = details.getAttribute("data-temporada-numero");
+      if (estado.editandoDesenhoId) {
+        estado.temporadasAbertas[estado.editandoDesenhoId + ":" + numero] =
+          Boolean(details.open);
+      }
+      if (!details.open) return;
+      var corpo = details.querySelector("[data-temporada-corpo]");
+      if (!corpo || corpo.innerHTML.trim()) return;
+      var desenho = desenhosMesclados().filter(function (d) {
+        return d.id === estado.editandoDesenhoId;
+      })[0];
+      var temporada = desenho && (desenho.temporadas || []).filter(
+        function (t) { return Number(t.numero) === Number(numero); })[0];
+      if (desenho && temporada) {
+        corpo.innerHTML = corpoTemporadaAdminHTML(desenho, temporada);
+      }
+    }, true);
+
+    /* Enter no campo do episódio salva aquela linha (não o
+       formulário inteiro do desenho). */
+    alvo.addEventListener("keydown", function (evento) {
+      if (evento.key !== "Enter" || !evento.target.hasAttribute ||
+          !evento.target.hasAttribute("data-episodio-url")) return;
+      evento.preventDefault();
+      var linha = evento.target.closest("[data-episodio-linha]");
+      if (linha) {
+        salvarLinkEpisodio(linha.getAttribute("data-episodio-linha"),
+          linha, false);
+      }
+    });
+
     /* Teclado físico na tela de PIN (só quando o admin está visível). */
     document.addEventListener("keydown", function (evento) {
       var visao = document.getElementById("view-admin");
@@ -1586,17 +2214,37 @@
     });
   }
 
-  /* Chamado pelo roteador (app.js) ao abrir #/admin. */
-  api.mostrar = function () {
+  /* Chamado pelo roteador (app.js) ao abrir #/admin — ou
+     #/admin/<desenhoId>/<temporada>/<episodio>, vindo do
+     atalho "＋ adicionar vídeo" da ficha: abre direto no
+     editor do desenho, na temporada/episódio certos (depois
+     do PIN, se estiver bloqueado). */
+  api.mostrar = function (alvo) {
     estado.erro = "";
     estado.mensagem = "";
     estado.digitado = "";
     estado.pinTemporario = "";
+    if (alvo && alvo.desenhoId) {
+      estado.aba = "catalogo";
+      estado.editandoDesenhoId = alvo.desenhoId;
+      estado.desenhoNovo = false;
+      estado.buscaEpisodio = "";
+      estado.alvoFocado = false;
+      estado.episodioAlvo = alvo.temporada != null && alvo.episodio != null
+        ? { desenhoId: alvo.desenhoId, temporada: Number(alvo.temporada),
+            episodio: Number(alvo.episodio) }
+        : null;
+      if (estado.episodioAlvo) {
+        estado.temporadasAbertas[
+          alvo.desenhoId + ":" + estado.episodioAlvo.temporada] = true;
+      }
+    }
     if (!lerPin()) estado.modo = "criar";
     else estado.modo = desbloqueado() ? "painel" : "desbloquear";
     if (estado.modo === "painel" && estado.aba === "catalogo") {
       carregarCatalogoBase();
     }
-    renderizar(true);
+    renderizar(!estado.episodioAlvo);
+    focarEpisodioAlvo();
   };
 })(typeof window !== "undefined" ? window : this);

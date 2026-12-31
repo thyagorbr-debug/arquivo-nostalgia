@@ -206,28 +206,96 @@
       '</div>';
   }
 
-  function episodioHTML(episodio) {
+  /* Botão de play de um link de vídeo (desenho ou episódio):
+     YouTube youtube-nocookie / Vimeo / .mp4/.webm embarcam
+     clique-para-carregar (handler em app.js, um por vez na
+     página); outro link abre fora. */
+  function acaoVideoHTML(url, titulo, rotulo, classeExtra) {
+    var youtubeId = youtubeIdDeUrl(url);
+    var vimeoId = youtubeId ? null : vimeoIdDeUrl(url);
+    var ehArquivo = !youtubeId && !vimeoId &&
+      /\.(mp4|webm)$/.test(new URL(url).pathname.toLowerCase());
+    var classe = "btn btn-video" + (classeExtra ? " " + classeExtra : "");
+    if (youtubeId) {
+      return '<button type="button" class="' + classe + '" data-youtube-id="' +
+        escaparHTML(youtubeId) + '" data-video-titulo="' + escaparHTML(titulo) +
+        '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+        '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+        "<span>" + escaparHTML(rotulo) + "</span></button>";
+    }
+    if (vimeoId) {
+      return '<button type="button" class="' + classe + '" data-vimeo-id="' +
+        escaparHTML(vimeoId) + '" data-video-titulo="' + escaparHTML(titulo) +
+        '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+        '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+        "<span>" + escaparHTML(rotulo) + "</span></button>";
+    }
+    if (ehArquivo) {
+      return '<button type="button" class="' + classe + '" data-arquivo-url="' +
+        escaparHTML(url) + '" data-video-titulo="' + escaparHTML(titulo) +
+        '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+        '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+        "<span>" + escaparHTML(rotulo) + "</span></button>";
+    }
+    return '<a class="' + classe + '" href="' + escaparHTML(url) +
+      '" target="_blank" rel="noopener noreferrer" ' +
+      'aria-label="Abrir em nova aba: ' + escaparHTML(titulo) + '">' +
+      '<span class="btn-video-icone" aria-hidden="true">↗</span>' +
+      "<span>" + escaparHTML(rotulo) + "</span></a>";
+  }
+
+  /* Episódio da ficha. Com video_url (link cadastrado pelo dono
+     no admin ou publicado no JSON): botão ▶ Assistir com player
+     embarcado. Sem link: como antes. Com o admin desbloqueado
+     nesta sessão, atalho discreto para cadastrar/trocar o link
+     direto neste episódio (#/admin/<id>/<temporada>/<episódio>). */
+  function episodioHTML(episodio, contexto) {
+    contexto = contexto || {};
     var link = urlSegura(episodio.link);
+    var videoUrl = urlSegura(episodio.video_url);
     var meta = [];
     if (episodio.ano) meta.push(escaparHTML(episodio.ano));
     if (episodio.idioma) meta.push(escaparHTML(episodio.idioma));
     if (episodio.status) meta.push(escaparHTML(episodio.status));
+
+    var nome = episodio.nome_original || "Episódio sem título confirmado";
+    var acoes = "";
+    if (videoUrl) {
+      acoes += '<div class="video-player episode-player">' +
+        acaoVideoHTML(videoUrl, nome, "Assistir", "btn-episodio-video") +
+        '<div class="video-embed" hidden></div></div>';
+    }
+    if (link) {
+      acoes += '<a class="btn btn-archive" href="' + escaparHTML(link) + '" target="_blank" rel="noopener noreferrer" ' +
+        'aria-label="Assistir no Internet Archive: episódio ' + escaparHTML(episodio.numero) + ' — ' +
+        escaparHTML(episodio.nome_original || "") + ' (abre em nova aba)">▶ Archive</a>';
+    }
+    if (contexto.adminDesbloqueado && contexto.desenhoId &&
+        contexto.temporadaNumero != null && episodio.numero != null) {
+      acoes += '<a class="episode-admin-link" href="#/admin/' +
+        encodeURIComponent(contexto.desenhoId) + "/" +
+        encodeURIComponent(contexto.temporadaNumero) + "/" +
+        encodeURIComponent(episodio.numero) + '" ' +
+        'aria-label="' + (videoUrl ? "Trocar" : "Adicionar") +
+        " link de vídeo do episódio " + escaparHTML(episodio.numero) +
+        " — " + escaparHTML(nome) + ' (área administrativa)">' +
+        (videoUrl ? "✏ trocar vídeo" : "＋ adicionar vídeo") + "</a>";
+    }
+    if (!acoes) {
+      acoes = '<span class="episode-sem-link">Sem link direto publicado</span>';
+    }
 
     return '' +
     '<li class="episode">' +
       '<span class="episode-num" aria-label="Episódio ' + escaparHTML(episodio.numero) + '">' +
         escaparHTML(String(episodio.numero == null ? "?" : episodio.numero).padStart(2, "0")) + '</span>' +
       '<div class="episode-info">' +
-        '<p class="episode-name">' + escaparHTML(episodio.nome_original || "Episódio sem título confirmado") + '</p>' +
+        '<p class="episode-name">' + escaparHTML(nome) + '</p>' +
         (episodio.nome_traduzido
           ? '<p class="episode-translated">' + escaparHTML(episodio.nome_traduzido) + '</p>' : '') +
         (meta.length ? '<p class="episode-meta">' + meta.join(" · ") + '</p>' : '') +
       '</div>' +
-      (link
-        ? '<a class="btn btn-archive" href="' + escaparHTML(link) + '" target="_blank" rel="noopener noreferrer" ' +
-          'aria-label="Assistir no Internet Archive: episódio ' + escaparHTML(episodio.numero) + ' — ' +
-          escaparHTML(episodio.nome_original || "") + ' (abre em nova aba)">▶ Archive</a>'
-        : '<span class="episode-sem-link">Sem link direto publicado</span>') +
+      '<div class="episode-acoes">' + acoes + '</div>' +
     '</li>';
   }
 
@@ -328,37 +396,10 @@
     var itens = videos.map(function (video) {
       var titulo = video.titulo.trim();
       var url = urlSegura(video.url);
-      var youtubeId = youtubeIdDeUrl(url);
-      var vimeoId = youtubeId ? null : vimeoIdDeUrl(url);
-      var ehArquivo = !youtubeId && !vimeoId &&
+      var embarcavel = youtubeIdDeUrl(url) || vimeoIdDeUrl(url) ||
         /\.(mp4|webm)$/.test(new URL(url).pathname.toLowerCase());
-
-      var acao;
-      if (youtubeId) {
-        acao = '<button type="button" class="btn btn-video" data-youtube-id="' +
-          escaparHTML(youtubeId) + '" data-video-titulo="' + escaparHTML(titulo) +
-          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
-          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
-          "<span>Assistir aqui</span></button>";
-      } else if (vimeoId) {
-        acao = '<button type="button" class="btn btn-video" data-vimeo-id="' +
-          escaparHTML(vimeoId) + '" data-video-titulo="' + escaparHTML(titulo) +
-          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
-          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
-          "<span>Assistir aqui</span></button>";
-      } else if (ehArquivo) {
-        acao = '<button type="button" class="btn btn-video" data-arquivo-url="' +
-          escaparHTML(url) + '" data-video-titulo="' + escaparHTML(titulo) +
-          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
-          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
-          "<span>Assistir aqui</span></button>";
-      } else {
-        acao = '<a class="btn btn-video" href="' + escaparHTML(url) +
-          '" target="_blank" rel="noopener noreferrer" ' +
-          'aria-label="Abrir em nova aba: ' + escaparHTML(titulo) + '">' +
-          '<span class="btn-video-icone" aria-hidden="true">↗</span>' +
-          "<span>Abrir vídeo</span></a>";
-      }
+      var acao = acaoVideoHTML(url, titulo,
+        embarcavel ? "Assistir aqui" : "Abrir vídeo");
 
       return '<li class="desenho-video">' +
         '<p class="video-titulo-video">' + escaparHTML(titulo) + "</p>" +
@@ -372,7 +413,8 @@
       '<ul class="desenho-videos">' + itens + "</ul></section>";
   }
 
-  function temporadasHTML(desenho) {
+  function temporadasHTML(desenho, opcoes) {
+    opcoes = opcoes || {};
     var temporadas = Array.isArray(desenho.temporadas) ? desenho.temporadas : [];
     if (!temporadas.length) {
       return '<section class="seasons" aria-labelledby="temporadas-titulo">' +
@@ -385,7 +427,11 @@
     });
 
     var html = '<section class="seasons" aria-labelledby="temporadas-titulo">' +
-      '<h2 id="temporadas-titulo">Temporadas e episódios</h2>';
+      '<h2 id="temporadas-titulo">Temporadas e episódios</h2>' +
+      (opcoes.adminDesbloqueado
+        ? '<p class="seasons-admin"><a class="btn btn-ghost" href="#/admin/' +
+          encodeURIComponent(desenho.id) + '">✏ Editar vídeos dos episódios (admin)</a></p>'
+        : "");
 
     ordenadas.forEach(function (temporada, indice) {
       var episodios = (Array.isArray(temporada.episodios) ? temporada.episodios : [])
@@ -408,7 +454,13 @@
             (episodios.length === 1 ? " episódio catalogado" : " episódios catalogados") + '</span>' +
         '</summary>' +
         (episodios.length
-          ? '<ol class="episode-list">' + episodios.map(episodioHTML).join("") + '</ol>'
+          ? '<ol class="episode-list">' + episodios.map(function (episodio) {
+              return episodioHTML(episodio, {
+                desenhoId: desenho.id,
+                temporadaNumero: temporada.numero,
+                adminDesbloqueado: Boolean(opcoes.adminDesbloqueado)
+              });
+            }).join("") + '</ol>'
           : '<p class="empty-state season-empty">Nenhum episódio catalogado nesta temporada.</p>') +
         '</details>';
     });
@@ -416,7 +468,7 @@
     return html + '</section>';
   }
 
-  function detalheHTML(desenho) {
+  function detalheHTML(desenho, opcoes) {
     var archive = desenho.archive || {};
     var status = archive.status || "nao_confirmado";
     var info = statusInfo(status);
@@ -480,7 +532,7 @@
         : '') +
     '</section>' +
 
-    temporadasHTML(desenho) +
+    temporadasHTML(desenho, opcoes) +
 
     ((Array.isArray(desenho.fontes) && desenho.fontes.length) || desenho.notas
       ? '<section class="archive-box" aria-labelledby="fontes-titulo">' +
@@ -523,6 +575,7 @@
     youtubeIdValido: youtubeIdValido,
     videoOficialHTML: videoOficialHTML,
     videosDesenhoHTML: videosDesenhoHTML,
+    episodioHTML: episodioHTML,
     temporadasHTML: temporadasHTML,
     contarTemporadas: contarTemporadas,
     contarEpisodios: contarEpisodios,

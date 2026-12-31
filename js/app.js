@@ -131,7 +131,11 @@
     }
 
     document.title = (desenho.titulo_brasil || desenho.id) + " — Arquivo Nostalgia";
-    el["detalhe-conteudo"].innerHTML = catalog.detalheHTML(desenho);
+    var admin = window.ArquivoNostalgia.admin;
+    el["detalhe-conteudo"].innerHTML = catalog.detalheHTML(desenho, {
+      adminDesbloqueado: Boolean(admin && admin.adminDesbloqueado &&
+        admin.adminDesbloqueado())
+    });
     window.scrollTo(0, 0);
     var titulo = document.getElementById("detalhe-titulo");
     if (titulo) {
@@ -152,13 +156,25 @@
   function aplicarRota() {
     var hash = window.location.hash || "#/";
     var casamento = hash.match(/^#\/desenho\/(.+)$/);
-    if (hash === "#/admin") {
+    /* #/admin, #/admin/<desenhoId> ou
+       #/admin/<desenhoId>/<temporada>/<episodio> (atalho da ficha) */
+    var casamentoAdmin = hash.match(
+      /^#\/admin(?:\/([^/]+)(?:\/(\d+)\/(\d+))?)?$/);
+    if (casamentoAdmin) {
       el["view-home"].hidden = true;
       el["view-desenho"].hidden = true;
       el["view-admin"].hidden = false;
       document.title = "Área administrativa — Arquivo Nostalgia";
       window.scrollTo(0, 0);
-      if (window.ArquivoNostalgia.admin) window.ArquivoNostalgia.admin.mostrar();
+      if (window.ArquivoNostalgia.admin) {
+        window.ArquivoNostalgia.admin.mostrar(casamentoAdmin[1] ? {
+          desenhoId: decodeURIComponent(casamentoAdmin[1]),
+          temporada: casamentoAdmin[2] != null
+            ? Number(casamentoAdmin[2]) : null,
+          episodio: casamentoAdmin[3] != null
+            ? Number(casamentoAdmin[3]) : null
+        } : null);
+      }
     } else if (casamento) {
       renderizarDetalhe(decodeURIComponent(casamento[1]));
     } else {
@@ -314,7 +330,7 @@
     .then(function (dados) {
       estado.desenhosBase = dados.desenhos;
       atualizarCatalogo();
-      if (window.location.hash !== "#/admin") aplicarRota();
+      if (!/^#\/admin(\/|$)/.test(window.location.hash || "")) aplicarRota();
     })
     .catch(mostrarErro);
 })();

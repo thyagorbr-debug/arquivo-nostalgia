@@ -111,6 +111,7 @@ python3 -m http.server 8000
               "ano": 1983,
               "idioma": "Português (dublado)",
               "link": "https://archive.org/details/…",
+              "video_url": "https://www.youtube.com/watch?v=…",
               "status": "disponível"
             }
           ]
@@ -153,6 +154,7 @@ python3 -m http.server 8000
 | `episodios[].nome_traduzido` | texto ou `null` | Nome traduzido, quando conhecido. |
 | `episodios[].ano` / `idioma` / `status` | número/texto ou `null` | Ano, idioma do arquivo e status de disponibilidade. |
 | `episodios[].link` | texto ou `null` | Link direto no Archive. O botão “▶ Archive” só aparece se este campo existir. |
+| `episodios[].video_url` | texto ou ausente | Link de vídeo **daquele episódio** (YouTube, Vimeo, `.mp4`/`.webm` ou outro `http(s)`), cadastrado pelo dono na área administrativa ou publicado no JSON. Na ficha, o episódio ganha o botão **“▶ Assistir”** com play embarcado clique-para-carregar (YouTube via `youtube-nocookie`, um vídeo por vez na página; outro link abre fora). Sem o campo, o episódio aparece como antes. |
 
 ### Valores de `archive.status`
 
@@ -233,12 +235,47 @@ incluir links de vídeo em cada um).
 Lista todos os desenhos do catálogo (publicados + adicionados localmente,
 com selos “editado local” / “novo local” e contagem de vídeos). Por desenho
 dá para editar: título no Brasil, título original, ano, país, estúdio,
-emissoras no Brasil (separadas por vírgula), década, sinopse, destaque e a
-**lista de links de vídeo** (`{titulo, url}` — adicionar, editar e remover
-linhas). Também dá para **adicionar desenho novo** (id gerado do título, sem
+emissoras no Brasil (separadas por vírgula), década, sinopse, destaque, a
+**lista de links de vídeo do desenho** (`{titulo, url}` — adicionar, editar
+e remover linhas) e o **link de vídeo de cada episódio** (seção abaixo).
+Também dá para **adicionar desenho novo** (id gerado do título, sem
 colidir com os existentes), **excluir desenho adicionado localmente** e
 **restaurar original** num desenho do catálogo base (apaga a edição local
 dele). Desenho do catálogo base não é excluído por aqui.
+
+### Link de vídeo por episódio
+
+No editor de cada desenho, a seção **“Episódios — links de vídeo”** (há um
+botão no topo do editor que rola direto para ela) lista as temporadas
+recolhíveis; ao abrir uma temporada, cada episódio ganha o campo
+*“Cole o link do YouTube/Vimeo/MP4 deste episódio”* com **Salvar link** e
+**Limpar link** na própria linha — salva na hora, sem recarregar e sem
+perder o resto do editor. A **busca pelo nome do episódio** (sem acento,
+aceita `t1e1`) encontra o episódio sem abrir temporada por temporada; os
+campos só são renderizados da temporada aberta ou dos resultados da busca,
+para desenhos grandes (291 episódios) continuarem leves no celular.
+Episódio com link ganha o selo **“com link”** e, na ficha, o botão
+**“▶ Assistir”** com player embarcado.
+
+Atalho pela ficha: com o admin desbloqueado na sessão, cada episódio sem
+link mostra **“＋ adicionar vídeo”** (com link, **“✏ trocar vídeo”**) e a
+seção de temporadas mostra **“Editar vídeos dos episódios (admin)”** — os
+links levam a `#/admin/<desenhoId>/<temporada>/<episódio>`, já no editor,
+na temporada aberta e com o campo do episódio focado.
+
+No armazenamento local, os links por episódio ficam no override como
+`episodios_video: { "temporada:episodio": url }` (`null` apaga um
+`video_url` já publicado). No merge e na exportação, cada link vira o campo
+**`video_url` dentro do episódio**; importar um catálogo com `video_url`
+reconhece os links de volta. **Restaurar original** e **apagar edições
+locais** também limpam os links por episódio.
+
+**Caminho no celular:** rodapé → **Área administrativa** → PIN → aba
+**Editar catálogo** → **Editar** no desenho → botão **“▶ Links de vídeo dos
+episódios”** (ou role até a seção) → busque o episódio pelo nome ou abra a
+temporada → cole o link na linha dele → **Salvar link**. Ou, já na ficha do
+desenho com o admin desbloqueado, toque em **“＋ adicionar vídeo”** no
+episódio.
 
 **Como funciona o merge:** `data/cartoons.json` nunca é alterado pelo
 navegador. As edições ficam no `localStorage`
