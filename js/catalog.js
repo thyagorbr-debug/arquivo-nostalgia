@@ -282,6 +282,96 @@
       '</section>';
   }
 
+  /* ---------- vídeos do desenho (links do dono) ----------
+     Campo desenho.videos: [{titulo,url}] cadastrado na área
+     administrativa (edição local) ou publicado no JSON.
+     Play embarcado clique-para-carregar, um por vez (handler
+     em app.js): YouTube youtube-nocookie, Vimeo, .mp4/.webm;
+     outro link abre fora. Seção só existe se houver vídeo. */
+  function youtubeIdDeUrl(url) {
+    var segura = urlSegura(url);
+    if (!segura) return null;
+    var u = new URL(segura);
+    var host = u.hostname.replace(/^www\.|^m\./, "");
+    var id = null;
+    if (host === "youtu.be") {
+      id = u.pathname.split("/").filter(Boolean)[0] || null;
+    } else if (host === "youtube.com" || host === "youtube-nocookie.com" ||
+               host === "music.youtube.com") {
+      if (u.pathname === "/watch") id = u.searchParams.get("v");
+      else {
+        var m = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/?#]+)/);
+        if (m) id = m[1];
+      }
+    }
+    return youtubeIdValido(id) ? id.trim() : null;
+  }
+
+  function vimeoIdDeUrl(url) {
+    var segura = urlSegura(url);
+    if (!segura) return null;
+    var u = new URL(segura);
+    var host = u.hostname.replace(/^www\./, "");
+    if (host !== "vimeo.com" && host !== "player.vimeo.com") return null;
+    var m = u.pathname.match(/\/(?:video\/)?(\d{5,})(?:[/?#]|$)/);
+    return m ? m[1] : null;
+  }
+
+  function videosDesenhoHTML(desenho) {
+    var videos = (Array.isArray(desenho.videos) ? desenho.videos : [])
+      .filter(function (v) {
+        return v && typeof v.titulo === "string" && v.titulo.trim() &&
+          urlSegura(v.url);
+      });
+    if (!videos.length) return "";
+
+    var itens = videos.map(function (video) {
+      var titulo = video.titulo.trim();
+      var url = urlSegura(video.url);
+      var youtubeId = youtubeIdDeUrl(url);
+      var vimeoId = youtubeId ? null : vimeoIdDeUrl(url);
+      var ehArquivo = !youtubeId && !vimeoId &&
+        /\.(mp4|webm)$/.test(new URL(url).pathname.toLowerCase());
+
+      var acao;
+      if (youtubeId) {
+        acao = '<button type="button" class="btn btn-video" data-youtube-id="' +
+          escaparHTML(youtubeId) + '" data-video-titulo="' + escaparHTML(titulo) +
+          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+          "<span>Assistir aqui</span></button>";
+      } else if (vimeoId) {
+        acao = '<button type="button" class="btn btn-video" data-vimeo-id="' +
+          escaparHTML(vimeoId) + '" data-video-titulo="' + escaparHTML(titulo) +
+          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+          "<span>Assistir aqui</span></button>";
+      } else if (ehArquivo) {
+        acao = '<button type="button" class="btn btn-video" data-arquivo-url="' +
+          escaparHTML(url) + '" data-video-titulo="' + escaparHTML(titulo) +
+          '" aria-label="Assistir aqui: ' + escaparHTML(titulo) + '">' +
+          '<span class="btn-video-icone" aria-hidden="true">▶</span>' +
+          "<span>Assistir aqui</span></button>";
+      } else {
+        acao = '<a class="btn btn-video" href="' + escaparHTML(url) +
+          '" target="_blank" rel="noopener noreferrer" ' +
+          'aria-label="Abrir em nova aba: ' + escaparHTML(titulo) + '">' +
+          '<span class="btn-video-icone" aria-hidden="true">↗</span>' +
+          "<span>Abrir vídeo</span></a>";
+      }
+
+      return '<li class="desenho-video">' +
+        '<p class="video-titulo-video">' + escaparHTML(titulo) + "</p>" +
+        '<div class="video-player">' + acao +
+          '<div class="video-embed" hidden></div>' +
+        "</div></li>";
+    }).join("");
+
+    return '<section class="video-box" aria-labelledby="videos-desenho-titulo">' +
+      '<h2 id="videos-desenho-titulo">Vídeos</h2>' +
+      '<ul class="desenho-videos">' + itens + "</ul></section>";
+  }
+
   function temporadasHTML(desenho) {
     var temporadas = Array.isArray(desenho.temporadas) ? desenho.temporadas : [];
     if (!temporadas.length) {
@@ -373,6 +463,8 @@
 
     videoOficialHTML(desenho) +
 
+    videosDesenhoHTML(desenho) +
+
     '<section class="archive-box" aria-labelledby="archive-titulo">' +
       '<h2 id="archive-titulo">Internet Archive</h2>' +
       '<p><span class="chip chip-status status-' + escaparHTML(status) + '">' +
@@ -430,6 +522,7 @@
     detalheHTML: detalheHTML,
     youtubeIdValido: youtubeIdValido,
     videoOficialHTML: videoOficialHTML,
+    videosDesenhoHTML: videosDesenhoHTML,
     temporadasHTML: temporadasHTML,
     contarTemporadas: contarTemporadas,
     contarEpisodios: contarEpisodios,

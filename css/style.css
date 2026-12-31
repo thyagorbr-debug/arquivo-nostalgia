@@ -569,3 +569,70 @@ a { color: var(--cyan); }
   background: var(--pink); color: #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.45);
 }
 .btn-play-admin:hover, .admin-form button[type="submit"]:hover { background: #ff4d9c; }
+
+/* ---------- Admin: abas + editar catálogo ---------- */
+.admin-abas {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 16px 0 6px; border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+}
+.admin-aba {
+  min-height: 48px; padding: 10px 18px; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--ink-soft);
+  background: var(--bg-2); border: 2px solid var(--border);
+  border-radius: 999px;
+}
+.admin-aba:hover { border-color: var(--cyan); color: var(--ink); }
+.admin-aba-ativa {
+  background: var(--pink); border-color: var(--pink); color: #fff;
+}
+.admin-catalogo-ferramentas { margin-top: 4px; }
+.admin-catalogo-resumo { text-align: left; margin: 12px 0 0; }
+.admin-editor { margin-top: 18px; padding: 16px; background: var(--bg-2);
+  border: 2px solid var(--cyan); border-radius: 12px; }
+.admin-editor h3 { margin: 20px 0 4px; font-size: 1rem; }
+.admin-editor-id, .admin-editor-ajuda { text-align: left; margin: 4px 0 8px; }
+.admin-form textarea, .admin-form select {
+  min-height: 48px; padding: 10px 14px; font-size: 1rem; width: 100%;
+  font-family: inherit; color: var(--ink); background: #0f0a18;
+  border: 2px solid var(--border); border-radius: 10px;
+}
+.admin-form textarea:focus, .admin-form select:focus {
+  border-color: var(--cyan); outline: none;
+}
+.admin-checkbox {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 48px; cursor: pointer;
+}
+.admin-checkbox input {
+  width: 26px; height: 26px; min-height: 26px; flex: none;
+  accent-color: var(--pink);
+}
+.admin-video-linha {
+  display: grid; gap: 8px; margin-top: 10px;
+  padding: 12px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+}
+.admin-video-linha .btn { min-height: 48px; justify-self: start; }
+.admin-selo {
+  display: inline-block; vertical-align: middle;
+  padding: 2px 9px; margin-left: 6px; border-radius: 999px;
+  background: rgba(255, 210, 63, .16); border: 1px solid var(--yellow);
+  color: var(--yellow); font-size: .72rem; font-weight: 700;
+  letter-spacing: .4px; text-transform: uppercase;
+}
+@media (min-width: 720px) {
+  .admin-video-linha {
+    grid-template-columns: 1fr 1.4fr auto; align-items: center;
+  }
+  .admin-video-linha .btn { justify-self: stretch; }
+}
+
+/* ---------- Ficha: vídeos do desenho ---------- */
+.desenho-videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.desenho-video .video-titulo-video { margin-top: 0; }
+.desenho-video .video-player { margin-top: 8px; }
+.video-embed video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  background: #000;
+}

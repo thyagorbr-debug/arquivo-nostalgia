@@ -36,6 +36,13 @@
       partes = partes.concat(desenho.emissoras_brasil);
     }
 
+    /* Títulos dos vídeos do desenho (links do dono). */
+    if (Array.isArray(desenho.videos)) {
+      desenho.videos.forEach(function (video) {
+        if (video) partes.push(video.titulo);
+      });
+    }
+
     if (Array.isArray(desenho.temporadas)) {
       desenho.temporadas.forEach(function (temporada) {
         partes.push("temporada " + temporada.numero);

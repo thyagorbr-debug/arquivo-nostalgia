@@ -46,7 +46,8 @@ Funcionalidades:
     app.js         (inicialização, estado, eventos, roteamento por hash)
     catalog.js     (dados, rótulos de status, arte SVG, renderização)
     search.js      (busca, filtros e ordenação — funções puras)
-    admin.js       (área administrativa #/admin — PIN + vídeos pessoais locais)
+    admin.js       (área administrativa #/admin — PIN, vídeos pessoais
+                    e edição local do catálogo com overrides)
   /data
     cartoons.json  (O CATÁLOGO — única fonte de dados)
   index.html
@@ -143,6 +144,7 @@ python3 -m http.server 8000
 | `archive.url_publicavel` | texto ou `null` | Link direto do item/coleção no Archive. Só preencha se o item foi verificado **e** pode ser publicado (ver Direitos). |
 | `archive.observacao` | texto | O que foi localizado, ressalvas etc. |
 | `video_oficial` | objeto ou ausente | Abertura/trailer de **canal oficial** confirmado no YouTube: `{youtube_id, titulo, canal, tipo}` com `tipo` = `"abertura"` ou `"trailer"`. Embarcado via `youtube-nocookie.com` só após clique, um por vez, com crédito do canal. Sem o campo (ou com `youtube_id` inválido), a ficha mostra aviso honesto e nenhum player. Nunca use vídeo de canal de terceiro. |
+| `videos` | lista de `{titulo, url}` ou ausente | Links de vídeo do desenho cadastrados pelo dono (pessoais, YouTube, Vimeo, `.mp4`/`.webm`). Aparecem na ficha na seção “Vídeos”, com play embarcado clique-para-carregar, um por vez (YouTube via `youtube-nocookie`, Vimeo, arquivo direto; outro link abre fora). Só URLs `http(s)`. Editável pela área administrativa (ver abaixo). |
 | `temporadas[].numero` | número | Número real da temporada (nunca crie temporada artificial). |
 | `temporadas[].nome_temporada` | texto ou `null` | Nome do arco/saga quando houver (ex.: `"Saga do Santuário"`); exibido como “Temporada N — Nome” e incluído na busca. Temporadas são recolhíveis (`<details>`, primeira aberta). |
 | `temporadas[].episodios[]` | lista | Episódios catalogados daquela temporada. |
@@ -204,11 +206,13 @@ status, observação e links.
 - Este é um catálogo feito por fãs, sem afiliação com emissoras ou estúdios,
   e não hospeda nenhum vídeo.
 
-## Área administrativa (`#/admin`) — vídeos pessoais
+## Área administrativa (`#/admin`) — vídeos pessoais e edição do catálogo
 
 Link discreto **“Área administrativa”** no rodapé, rota `#/admin`. É a área
-pessoal do dono para guardar links dos próprios vídeos (ex.: gravados no
-celular e enviados para YouTube não listado, Vimeo ou um arquivo `.mp4`).
+pessoal do dono, com duas abas: **Meus vídeos pessoais** (links dos próprios
+vídeos, ex.: gravados no celular e enviados para YouTube não listado, Vimeo
+ou um arquivo `.mp4`) e **Editar catálogo** (editar os desenhos do site e
+incluir links de vídeo em cada um).
 
 - **PIN de 4 dígitos definido pelo dono** no primeiro acesso neste navegador
   (com confirmação). Não existe PIN padrão nem PIN no código: guarda-se só o
@@ -224,15 +228,48 @@ celular e enviados para YouTube não listado, Vimeo ou um arquivo `.mp4`).
 - **Exportar/importar JSON** da lista, para levar os links entre aparelhos
   (importação mescla sem duplicar URL).
 
+### Aba “Editar catálogo”
+
+Lista todos os desenhos do catálogo (publicados + adicionados localmente,
+com selos “editado local” / “novo local” e contagem de vídeos). Por desenho
+dá para editar: título no Brasil, título original, ano, país, estúdio,
+emissoras no Brasil (separadas por vírgula), década, sinopse, destaque e a
+**lista de links de vídeo** (`{titulo, url}` — adicionar, editar e remover
+linhas). Também dá para **adicionar desenho novo** (id gerado do título, sem
+colidir com os existentes), **excluir desenho adicionado localmente** e
+**restaurar original** num desenho do catálogo base (apaga a edição local
+dele). Desenho do catálogo base não é excluído por aqui.
+
+**Como funciona o merge:** `data/cartoons.json` nunca é alterado pelo
+navegador. As edições ficam no `localStorage`
+(`arquivo-nostalgia-admin-catalogo-v1`) como *overrides parciais* — só os
+campos que mudaram, por `id` — mais a lista de desenhos adicionados. Na
+carga (e a cada salvamento no admin, sem recarregar a página), o site mescla
+os overrides sobre o JSON publicado: home, busca, filtros, contadores e
+ficha deste navegador refletem as edições, e os links de vídeo aparecem na
+ficha na seção **“Vídeos”**.
+
+**Fluxo exportar → publicar:** **Exportar catálogo editado** baixa o JSON
+completo já mesclado (`cartoons.json`, sem marcas internas). Para o visitante
+público ver as edições, esse arquivo precisa ser publicado como novo
+`data/cartoons.json` (commit/deploy normal do site). **Importar catálogo
+JSON** faz o caminho inverso: lê um catálogo completo e o transforma em
+overrides + adicionados locais, substituindo as edições locais atuais (com
+confirmação; desenho do base ausente no arquivo importado não é apagado).
+**Apagar edições locais** volta este navegador ao catálogo publicado.
+
 ### Limites (importante)
 
 Site estático, **sem servidor e sem conta**: o PIN protege apenas esta
 interface, neste navegador — não é segurança de verdade contra quem tem o
-aparelho desbloqueado ou sabe inspecionar o navegador. Os links ficam salvos
-**só neste aparelho/navegador** (`localStorage`): não são publicados no site,
-não sincronizam e somem se os dados do navegador forem limpos (exporte o JSON
-como backup). **Não guarde link sensível aqui.** A criptografia do PIN exige
-contexto seguro (HTTPS ou `localhost`).
+aparelho desbloqueado ou sabe inspecionar o navegador. Os links e as
+**edições do catálogo** ficam salvos **só neste aparelho/navegador**
+(`localStorage`): não são publicados no site, o visitante público não os vê,
+não sincronizam entre aparelhos e somem se os dados do navegador forem
+limpos (exporte os JSONs como backup). Editar em outro aparelho exige
+exportar/importar ou publicar o catálogo mesclado. **Não guarde link
+sensível aqui.** A criptografia do PIN exige contexto seguro (HTTPS ou
+`localhost`).
 
 ## Publicação no GitHub Pages
 

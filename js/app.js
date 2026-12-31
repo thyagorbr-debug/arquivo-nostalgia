@@ -11,6 +11,7 @@
   var search = window.ArquivoNostalgia.search;
 
   var estado = {
+    desenhosBase: [],
     desenhos: [],
     termo: "",
     decada: "",
@@ -64,6 +65,8 @@
 
   function montarOpcoesDeFiltro() {
     var selectPais = el["filtro-pais"];
+    var paisAtual = selectPais.value;
+    while (selectPais.options.length > 1) selectPais.remove(1);
     search.paisesDisponiveis(estado.desenhos).forEach(function (pais) {
       var opcao = document.createElement("option");
       opcao.value = pais;
@@ -71,7 +74,12 @@
       selectPais.appendChild(opcao);
     });
 
+    selectPais.value = paisAtual;
+    estado.pais = selectPais.value;
+
     var selectStatus = el["filtro-disponibilidade"];
+    var statusAtual = selectStatus.value;
+    while (selectStatus.options.length > 1) selectStatus.remove(1);
     /* Ordem fixa e legível; só entram status presentes nos dados. */
     var ordem = ["completo", "parcial", "episodios_isolados",
                  "localizado_sem_link_direto", "nao_localizado", "nao_confirmado"];
@@ -83,6 +91,26 @@
         opcao.textContent = catalog.statusInfo(status).rotulo;
         selectStatus.appendChild(opcao);
       });
+    selectStatus.value = statusAtual;
+    estado.disponibilidade = selectStatus.value;
+  }
+
+  /* Edições locais do admin (overrides em localStorage) mescladas
+     sobre o catálogo publicado — só neste navegador. */
+  function aplicarEdicoesLocais() {
+    var admin = window.ArquivoNostalgia.admin;
+    estado.desenhos = admin && admin.aplicarEdicoesLocais
+      ? admin.aplicarEdicoesLocais(estado.desenhosBase)
+      : estado.desenhosBase;
+  }
+
+  function atualizarCatalogo() {
+    aplicarEdicoesLocais();
+    montarOpcoesDeFiltro();
+    renderizarContadores();
+    renderizarHome();
+    var casamento = (window.location.hash || "").match(/^#\/desenho\/(.+)$/);
+    if (casamento) renderizarDetalhe(decodeURIComponent(casamento[1]));
   }
 
   /* ---------- página individual ---------- */
@@ -193,46 +221,70 @@
       renderizarHome();
     });
 
-    /* Vídeo oficial: iframe youtube-nocookie só após o clique,
-       um vídeo por vez (fecha qualquer outro já aberto) e
-       nunca abre o YouTube em nova aba. */
+    /* Vídeos da ficha (oficial + links do dono): player só após
+       o clique, um por vez — YouTube youtube-nocookie, Vimeo ou
+       arquivo .mp4/.webm; nunca abre o YouTube em nova aba. */
     el["detalhe-conteudo"].addEventListener("click", function (evento) {
       var botao = evento.target.closest
-        ? evento.target.closest(".btn-video[data-youtube-id]") : null;
+        ? evento.target.closest(
+            ".btn-video[data-youtube-id], .btn-video[data-vimeo-id], " +
+            ".btn-video[data-arquivo-url]") : null;
       if (!botao) return;
 
-      var id = botao.getAttribute("data-youtube-id") || "";
-      if (!catalog.youtubeIdValido(id)) return;
+      var youtubeId = botao.getAttribute("data-youtube-id") || "";
+      var vimeoId = botao.getAttribute("data-vimeo-id") || "";
+      var arquivoUrl = catalog.urlSegura(
+        botao.getAttribute("data-arquivo-url") || "");
+      if (youtubeId && !catalog.youtubeIdValido(youtubeId)) return;
+      if (vimeoId && !/^\d{5,}$/.test(vimeoId)) return;
+      if (!youtubeId && !vimeoId && !arquivoUrl) return;
 
-      /* Um por vez: remove iframes abertos e restaura os botões. */
-      document.querySelectorAll(".video-embed iframe").forEach(function (iframe) {
-        var caixa = iframe.closest(".video-player");
-        iframe.remove();
-        if (caixa) {
-          var embed = caixa.querySelector(".video-embed");
-          var btn = caixa.querySelector(".btn-video");
-          if (embed) embed.hidden = true;
-          if (btn) btn.hidden = false;
-        }
+      /* Um por vez: remove players abertos e restaura os botões. */
+      document.querySelectorAll(".video-embed").forEach(function (embed) {
+        if (embed.hidden) return;
+        embed.innerHTML = "";
+        embed.hidden = true;
+        var caixa = embed.closest(".video-player");
+        var btn = caixa ? caixa.querySelector(".btn-video") : null;
+        if (btn) btn.hidden = false;
       });
 
       var player = botao.closest(".video-player");
       var destino = player ? player.querySelector(".video-embed") : null;
       if (!destino) return;
+      var titulo = botao.getAttribute("data-video-titulo") || "Vídeo";
 
-      var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" +
-        encodeURIComponent(id.trim()) + "?autoplay=1&rel=0";
-      iframe.title = botao.getAttribute("data-video-titulo") || "Vídeo oficial";
-      iframe.loading = "lazy";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; " +
-        "encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-
-      destino.appendChild(iframe);
+      if (arquivoUrl && !youtubeId && !vimeoId) {
+        var elemento = document.createElement("video");
+        elemento.src = arquivoUrl;
+        elemento.controls = true;
+        elemento.autoplay = true;
+        elemento.playsInline = true;
+        elemento.preload = "metadata";
+        elemento.setAttribute("aria-label", titulo);
+        destino.appendChild(elemento);
+      } else {
+        var iframe = document.createElement("iframe");
+        iframe.src = youtubeId
+          ? "https://www.youtube-nocookie.com/embed/" +
+            encodeURIComponent(youtubeId.trim()) + "?autoplay=1&rel=0"
+          : "https://player.vimeo.com/video/" +
+            encodeURIComponent(vimeoId) + "?autoplay=1";
+        iframe.title = titulo;
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; " +
+          "encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        destino.appendChild(iframe);
+      }
       destino.hidden = false;
       botao.hidden = true;
+    });
+
+    /* Admin salvou edição local: remescla sem recarregar. */
+    window.addEventListener("arquivo-nostalgia:edicoes", function () {
+      if (estado.desenhosBase.length) atualizarCatalogo();
     });
 
     window.addEventListener("hashchange", aplicarRota);
@@ -260,10 +312,8 @@
 
   catalog.carregarCatalogo()
     .then(function (dados) {
-      estado.desenhos = dados.desenhos;
-      montarOpcoesDeFiltro();
-      renderizarContadores();
-      renderizarHome();
+      estado.desenhosBase = dados.desenhos;
+      atualizarCatalogo();
       if (window.location.hash !== "#/admin") aplicarRota();
     })
     .catch(mostrarErro);
