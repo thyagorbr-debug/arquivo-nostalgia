@@ -1,0 +1,861 @@
+{
+  "gerado_em": "2026-12-31",
+  "desenhos": [
+    {
+      "id": "he-man-e-os-mestres-do-universo",
+      "titulo_brasil": "He-Man e os Mestres do Universo",
+      "titulo_original": "He-Man and the Masters of the Universe",
+      "ano_estreia": 1983,
+      "pais": "Estados Unidos",
+      "estudio": "Filmation Associates",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "Rede Record"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "No planeta Etérnia, o príncipe Adam usa o poder do Castelo de Grayskull para se transformar em He-Man. Ao lado de aliados como Teela e Mentor, ele enfrenta Esqueleto e seus vilões, que tentam dominar o reino. Cada aventura mistura fantasia, ficção científica e uma lição moral no encerramento.",
+      "temporadas_total": 2,
+      "episodios_total": 130,
+      "cor": "#e63946",
+      "destaque": true,
+      "archive": {
+        "status": "parcial",
+        "idioma": "eng / dual audio (não especificado)",
+        "dublagem_pt": null,
+        "url_publicavel": null,
+        "observacao": "Temporadas 1 e 2 localizadas; completude dos arquivos não verificada episódio a episódio. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://en.wikipedia.org/wiki/He-Man_and_the_Masters_of_the_Universe",
+        "https://classicosdatv.com/he-man-redescubra-o-poder-de-um-classico/",
+        "http://www.sextafeiraclassica.com.br/2021/01/27/pelos-poderes-de-grayskull-he-man-e-os-mestres-do-universo/"
+      ],
+      "notas": "Título brasileiro também registrado em algumas fontes como 'He-Man e os Defensores do Universo'. Estreia no Brasil indicada por volta de 1984 na Rede Globo; reprises posteriores nos anos 1990 não alteram a década de popularidade inicial. Data exata de estreia original varia entre fontes (5 e 26 de setembro de 1983), mas o ano é consistente."
+    },
+    {
+      "id": "she-ra-a-princesa-do-poder",
+      "titulo_brasil": "She-Ra: A Princesa do Poder",
+      "titulo_original": "She-Ra: Princess of Power",
+      "ano_estreia": 1985,
+      "pais": "Estados Unidos",
+      "estudio": "Filmation Associates",
+      "emissoras_brasil": [
+        "Rede Globo"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "Adora, irmã gêmea de Adam, descobre sua verdadeira origem e passa a lutar contra a Horda no planeta Etéria. Com a Espada da Proteção, ela se transforma em She-Ra e lidera a Grande Rebelião. A série é um derivado direto de He-Man, com foco em aventura e heroísmo feminino.",
+      "temporadas_total": 2,
+      "episodios_total": 93,
+      "cor": "#ff5d8f",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "eng / não indicado",
+        "dublagem_pt": null,
+        "url_publicavel": null,
+        "observacao": "Temporadas 1 e 2 localizadas; sem indicação de dublagem PT nos itens. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/She-Ra:_Princess_of_Power",
+        "https://en.wikipedia.org/wiki/She-Ra:_Princess_of_Power",
+        "https://infantv.com.br/infantv/she-ra-a-princesa-do-poder-she-ra-princess-of-power-1985/",
+        "https://universohq.com/materias/os-30-anos-de-she-ra-a-princesa-do-poder/"
+      ],
+      "notas": "Exibição brasileira a partir de 30 de junho de 1986 na Rede Globo, segundo a Wikipédia PT; reprises em TV Colosso e Xuxa Park nos anos 1990. Emissoras de reprises posteriores citadas por fontes secundárias (Boomerang, Rede Família, RBTV, Gloob) não foram incluídas por não serem o foco 80/90 e carecerem de confirmação primária nesta rodada. Data final da exibição original diverge entre fontes (1986/1987), sem afetar ano de estreia, temporadas ou episódios."
+    },
+    {
+      "id": "thundercats",
+      "titulo_brasil": "Thundercats",
+      "titulo_original": "ThunderCats",
+      "ano_estreia": 1985,
+      "pais": "Estados Unidos",
+      "estudio": "Rankin/Bass Animated Entertainment",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "SBT",
+        "Cartoon Network",
+        "Warner Channel"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "Após a destruição de Thundera, um grupo de felinos humanoides liderado por Lion-O chega ao Terceiro Mundo. Com a Espada Justiceira e o Olho de Thundera, eles defendem seu novo lar contra Mumm-Ra e outros inimigos. A série combina ficção científica, fantasia e lições de amadurecimento de Lion-O.",
+      "temporadas_total": 4,
+      "episodios_total": 130,
+      "cor": "#f4a261",
+      "destaque": true,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR) / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Temporada 4 dublada PT-BR localizada; demais temporadas não confirmadas nesta busca. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/ThunderCats",
+        "https://en.wikipedia.org/wiki/ThunderCats_(1985_TV_series)",
+        "https://infantv.com.br/infantv/thundercats-thundercats/",
+        "http://www.infoanimation.com.br/search/label/Thundercats"
+      ],
+      "notas": "Animação executada por estúdios japoneses (Topcraft na 1ª temporada e Pacific Animation Corporation nas seguintes), embora o país de origem documentado seja Estados Unidos. InfanTv registra 2 temporadas, divergindo das 4 temporadas e 130 episódios documentados na Wikipédia PT/EN; adotado 4/130. Estreia no Brasil em 1986 na Globo segundo a maioria das fontes; uma fonte secundária cita 1985."
+    },
+    {
+      "id": "transformers",
+      "titulo_brasil": "Transformers",
+      "titulo_original": "The Transformers",
+      "ano_estreia": 1984,
+      "pais": "Estados Unidos/Japão",
+      "estudio": "Sunbow Productions / Marvel Productions",
+      "emissoras_brasil": [
+        "Rede Globo"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "Robôs alienígenas capazes de se transformar em veículos e outros objetos travam uma guerra que chega à Terra. Os Autobots, liderados por Optimus Prime, protegem os humanos contra os Decepticons de Megatron. A série nasceu ligada à linha de brinquedos da Hasbro e da Takara.",
+      "temporadas_total": 4,
+      "episodios_total": 98,
+      "cor": "#4361ee",
+      "destaque": false,
+      "archive": {
+        "status": "completo",
+        "idioma": "por / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Item declara série completa (eng); item dublado PT localizado, completude do dublado não verificada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)",
+        "https://pt.wikipedia.org/wiki/Transformers_(série_animada)",
+        "http://www.infantv.com.br/infantv/?p=19534"
+      ],
+      "notas": "Refere-se apenas à série original de 1984 (Geração 1), sem contar temporadas exclusivas japonesas posteriores (Headmasters, Super-God Masterforce, Victory) nem o filme de 1986. Animação da Toei Animation nas primeiras temporadas e da AKOM depois. Estreia brasileira indicada em 6 de julho de 1986 na Rede Globo pela InfanTv; outras emissoras brasileiras de reprises não foram confirmadas nesta rodada."
+    },
+    {
+      "id": "caverna-do-dragao",
+      "titulo_brasil": "Caverna do Dragão",
+      "titulo_original": "Dungeons & Dragons",
+      "ano_estreia": 1983,
+      "pais": "Estados Unidos",
+      "estudio": "Marvel Productions / TSR (animação: Toei Animation)",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "Fox Kids",
+        "Gloob"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "Seis jovens são transportados de um parque de diversões para um reino mágico e recebem armas ligadas a classes de RPG. Guiados pelas charadas do Mestre dos Magos, eles tentam voltar para casa enquanto fogem do Vingador. A série terminou sem episódio final produzido, apesar do roteiro de encerramento existente.",
+      "temporadas_total": 3,
+      "episodios_total": 27,
+      "cor": "#2a9d8f",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Apenas 1ª temporada confirmada nos itens PT; série original tem mais temporadas. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Dungeons_%26_Dragons_(s%C3%A9rie_animada)",
+        "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons_(TV_series)",
+        "https://dublagembrasileira.com.br/?p=4085",
+        "http://www.sextafeiraclassica.com.br/2026/10/25/precisamos-voltar-mas-para-onde-caverna-do-dragao/"
+      ],
+      "notas": "Episódio final 'Requiem' não foi produzido; total conta apenas os 27 exibidos. Estreia no Brasil diverge entre fontes: 1985 no Balão Mágico (Wikipédia PT e Dublagem Brasileira) e 1986 no Xou da Xuxa (fontes secundárias); popularidade consolidada ainda nos anos 1980, com reprises fortes nos anos 1990. Fox Kids e Gloob são exibições posteriores em TV paga citadas pelas fontes."
+    },
+    {
+      "id": "os-smurfs",
+      "titulo_brasil": "Os Smurfs",
+      "titulo_original": "The Smurfs",
+      "ano_estreia": 1981,
+      "pais": "Estados Unidos / Bélgica",
+      "estudio": "Hanna-Barbera",
+      "emissoras_brasil": [
+        "TV Globo",
+        "SBT",
+        "RedeTV!",
+        "Cartoon Network",
+        "Boomerang",
+        "Gloob"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "Pequenas criaturas azuis vivem numa vila escondida na floresta, lideradas pelo Papai Smurf. A cada episódio, elas enfrentam confusões cotidianas e as tentativas do bruxo Gargamel, com seu gato Cruel, de capturá-las.",
+      "temporadas_total": 9,
+      "episodios_total": 256,
+      "cor": "#ffb703",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "não indicado / alemão (episódios isolados)",
+        "dublagem_pt": null,
+        "url_publicavel": null,
+        "observacao": "Temporada 1 clássica localizada sem idioma indicado; sem dublagem PT confirmada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/The_Smurfs_(desenho_animado)",
+        "https://infantv.com.br/infantv/os-smurfs-the-smurfs/",
+        "https://dublagembrasileira.com.br/?p=15472"
+      ],
+      "notas": "Estreia original em 12/09/1981 (NBC); no Brasil, fontes apontam estreia em 25/07/1982 na Rede Globo, depois Balão Mágico e Xou da Xuxa. Coprodução com SEPP International SA (temporadas 1-7) e Lafig SA (8-9). 256 episódios com 418 histórias, excluindo especiais/cliffhangers segundo a Wikipédia PT; a InfanTv traz contagem divergente de episódios (93), não adotada."
+    },
+    {
+      "id": "ducktales-os-cacadores-de-aventuras",
+      "titulo_brasil": "DuckTales: Os Caçadores de Aventuras",
+      "titulo_original": "DuckTales",
+      "ano_estreia": 1987,
+      "pais": "Estados Unidos",
+      "estudio": "Walt Disney Television Animation",
+      "emissoras_brasil": [
+        "SBT",
+        "Rede Globo",
+        "Disney XD"
+      ],
+      "decada_popularidade": "1980",
+      "sinopse": "O Tio Patinhas viaja pelo mundo em busca de tesouros e para proteger sua fortuna, acompanhado dos sobrinhos-netos Huguinho, Zezinho e Luisinho. As aventuras misturam caça a relíquias, vilões recorrentes e humor familiar.",
+      "temporadas_total": 4,
+      "episodios_total": 100,
+      "cor": "#7209b7",
+      "destaque": false,
+      "archive": {
+        "status": "completo",
+        "idioma": "por / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Item declara temporadas 1-4; item dublado PT localizado. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://en.wikipedia.org/wiki/DuckTales_(1987_TV_series)",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_DuckTales",
+        "https://infantv.com.br/infantv/duck-tales-os-cacadores-de-aventuras-duck-tales-1987/",
+        "https://criticopolis.com.br/series/1987/ducktales-os-cacadores-de-aventuras/"
+      ],
+      "notas": "Estreia original em 18/09/1987 em sindicação nos EUA; no Brasil, exibido originalmente pelo SBT entre 1988 e 1998 (pré-estreia no Programa Silvio Santos) e pela Rede Globo a partir de 2009 no TV Globinho — por isso a popularidade atravessa o fim dos anos 80 e os anos 90; década registrada como 1980 pela estreia brasileira. Alguns catálogos (TMDB) contam 101 episódios; Wikipédia EN/PT e InfanTv documentam 100 episódios + 1 filme, valor adotado."
+    },
+    {
+      "id": "as-tartarugas-ninja-1987",
+      "titulo_brasil": "As Tartarugas Ninja",
+      "titulo_original": "Teenage Mutant Ninja Turtles",
+      "ano_estreia": 1987,
+      "pais": "Estados Unidos",
+      "estudio": "Murakami-Wolf-Swenson",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "Locomotion",
+        "TV Record"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Quatro tartarugas mutantes treinadas em artes marciais pelo Mestre Splinter vivem nos esgotos de Nova York. Leonardo, Michelangelo, Donatello e Raphael enfrentam o Destruidor, Krang e outros vilões, com ajuda da repórter April O'Neil.",
+      "temporadas_total": 10,
+      "episodios_total": 193,
+      "cor": "#06d6a0",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "1ª e 2ª temporadas PT localizadas; série de 1987 tem 10 temporadas. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/As_Tartarugas_Ninja_(desenho_de_1987)",
+        "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles_(1987_cartoon)",
+        "https://infantv.com.br/infantv/tartarugas-ninja-teenage-mutant-ninja-turtles-1987/",
+        "https://delfos.net.br/as-tartarugas-ninja/"
+      ],
+      "notas": "Estreou como minissérie em cinco partes em dezembro de 1987 (Wikipédia PT: 14/12/1987; Wikipédia EN: semana de 28/12/1987 — data exata diverge entre fontes). No Brasil, chegou em 1989 pela Rede Globo (Xou da Xuxa) e a febre se consolidou no início dos anos 90, daí a década 1990. Episódios: Wikipédia EN documenta 193; Wikipédia PT e InfanTv indicam 194 — adotado 193 com esta ressalva. A Wikipédia EN credita a produção à Fred Wolf Films; a PT, à Murakami-Wolf-Swenson (nome anterior da mesma produtora)."
+    },
+    {
+      "id": "os-simpsons",
+      "titulo_brasil": "Os Simpsons",
+      "titulo_original": "The Simpsons",
+      "ano_estreia": 1989,
+      "pais": "Estados Unidos",
+      "estudio": "Gracie Films / 20th Television Animation",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "SBT",
+        "Rede Bandeirantes"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Na cidade fictícia de Springfield, Homer, Marge, Bart, Lisa e Maggie vivem situações cotidianas exageradas e satíricas. A série parodia a família de classe média americana, a televisão, a política e a cultura popular.",
+      "temporadas_total": null,
+      "episodios_total": null,
+      "cor": "#ffd60a",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR) / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Episódios/temporadas soltas; apesar do identifier, o item PT é episódio S02E08 — não é série completa. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Os_Simpsons",
+        "https://pt.wikipedia.org/wiki/Simpsons",
+        "https://pt.wikipedia.org/wiki/The_Simpsons_(1.%C2%AA_temporada)"
+      ],
+      "notas": "Em produção: temporadas/episódios totais deixados null porque mudam continuamente. Contexto das fontes consultadas em 31/12/2026: páginas recentes indicam 38ª temporada em exibição em 2026, enquanto a cópia da Wikipédia PT consultada trazia 37 temporadas/805 episódios (desatualizada) — não adotar número sem data. Estreia original em 17/12/1989 na FOX (antes, curtas no The Tracey Ullman Show a partir de 1987). No Brasil, estreou em 1991 na Rede Globo, foi exibida pelo SBT entre 1997 e 2003, voltou à Globo em 2003 e foi adquirida pela Rede Bandeirantes em janeiro de 2013, segundo a Wikipédia PT. Empresas produtoras variaram ao longo dos anos (Klasky Csupo 1989-1992, Film Roman a partir de 1992, entre outras)."
+    },
+    {
+      "id": "tiny-toon-adventures",
+      "titulo_brasil": "Tiny Toons",
+      "titulo_original": "Tiny Toon Adventures",
+      "ano_estreia": 1990,
+      "pais": "Estados Unidos",
+      "estudio": "Warner Bros. Animation / Amblin Entertainment",
+      "emissoras_brasil": [
+        "Globo",
+        "Multishow",
+        "Warner Channel",
+        "Cartoon Network",
+        "SBT",
+        "Tooncast"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Uma nova geração de personagens inspirados nos clássicos Looney Tunes estuda na Acme Looniversity para se tornar astro de desenho animado. Perninha, Lilica, Plucky e amigos vivem esquetes de humor maluco no espírito dos curtas da Warner.",
+      "temporadas_total": 3,
+      "episodios_total": 98,
+      "cor": "#ef476f",
+      "destaque": false,
+      "archive": {
+        "status": "episodios_isolados",
+        "idioma": "ita / eng",
+        "dublagem_pt": false,
+        "url_publicavel": null,
+        "observacao": "Só episódio isolado (italiano) e VHS especial; nenhuma temporada nem dublagem PT localizada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Tiny_Toon_Adventures",
+        "https://en.wikipedia.org/wiki/Tiny_Toons_Adventures",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Tiny_Toon_Adventures",
+        "http://www.infoanimation.com.br/search/label/Cartoon%20Network"
+      ],
+      "notas": "Título brasileiro também registrado como 'As aventuras de Tiny' na Wikipédia PT; adotado 'Tiny Toons', forma mais citada. Estreia original em 14/09/1990 (piloto na CBS; depois sindicação e Fox Kids), encerrada em 06/12/1992, com especiais posteriores em 1994-1995. 98 episódios, além de especiais e do filme direct-to-video de 1992. Lista de emissoras brasileiras conforme tabela de transmissão da Wikipédia PT e InfoAnimation (Globo, Warner Channel, Cartoon Network); datas exatas de exibição no Brasil não confirmadas nas fontes consultadas."
+    },
+    {
+      "id": "capitao-planeta",
+      "titulo_brasil": "Capitão Planeta",
+      "titulo_original": "Captain Planet and the Planeteers",
+      "ano_estreia": 1990,
+      "pais": "Estados Unidos / Canadá",
+      "estudio": "DiC Entertainment (temporadas 1-3); Hanna-Barbera Cartoons (temporadas 4-6); Turner Program Services",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "Cartoon Network",
+        "Boomerang",
+        "Tooncast",
+        "Canal Futura"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Cinco jovens de diferentes partes do mundo recebem anéis ligados à terra, ao fogo, ao vento, à água e ao coração para defender o meio ambiente. Quando unem os poderes, convocam o Capitão Planeta para enfrentar vilões que poluem e destroem a natureza.",
+      "temporadas_total": 6,
+      "episodios_total": 113,
+      "cor": "#118ab2",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Material da 1ª temporada PT e episódio da 2ª (eng); completude não verificada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Capit%C3%A3o_Planeta",
+        "https://infantv.com.br/infantv/capitao-planeta-captain-planet-and-the-planeteers-1990/",
+        "https://dublagembrasileira.com.br/?p=20054"
+      ],
+      "notas": "Estreia no Brasil em julho de 1991 no Xou da Xuxa (Rede Globo), depois TV Colosso, Angel Mix e Festival de Desenhos. Divergência menor: algumas fontes citam 112 ou 116 episódios e 5 temporadas; adotados 6 temporadas/113 episódios da ficha da Wikipédia PT, corroborados por fonte secundária (113 episódios em seis temporadas)."
+    },
+    {
+      "id": "o-fantastico-mundo-de-bobby",
+      "titulo_brasil": "O Fantástico Mundo de Bobby",
+      "titulo_original": "Bobby's World",
+      "ano_estreia": 1990,
+      "pais": "Estados Unidos",
+      "estudio": "Film Roman; Alevy Productions; Fox Children's Productions; 20th Century Fox Television",
+      "emissoras_brasil": [
+        "SBT",
+        "Fox",
+        "Fox Kids"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Bobby Generic, um menino de quatro anos, interpreta o mundo dos adultos de forma literal e transforma situações cotidianas em aventuras imaginárias. Ao lado da família e do cachorro Roger, ele vive confusões cômicas guiadas por sua imaginação.",
+      "temporadas_total": 7,
+      "episodios_total": 81,
+      "cor": "#073b4c",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "1ª temporada PT-BR localizada; demais temporadas não confirmadas. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Bobby%27s_World",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Bobby%27s_World",
+        "https://canaltech.com.br/series/8-desenhos-animados-que-marcaram-os-anos-1990/",
+        "https://dublagembrasileira.com.br/?p=22154"
+      ],
+      "notas": "Divergências: estreia no Brasil citada como 1992 (Wikipédia PT, Show Maravilha/SBT) ou 1993 (Canaltech e Dublagem Brasileira); total de episódios citado como 81 (Wikipédia PT/lista de episódios) ou 80 (outras fontes). Adotado 81. Exibição no SBT até 2002 segundo a Wikipédia PT."
+    },
+    {
+      "id": "doug",
+      "titulo_brasil": "Doug",
+      "titulo_original": "Doug",
+      "ano_estreia": 1991,
+      "pais": "Estados Unidos",
+      "estudio": "Jumbo Pictures (fase Nickelodeon; com Jinkins Production Company); fase Disney a partir de 1996",
+      "emissoras_brasil": [
+        "Multishow",
+        "TV Cultura",
+        "SBT",
+        "Band",
+        "Disney Channel"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Doug Funnie, de 12 anos, muda-se para Bluffington e registra em um diário suas inseguranças, amizades e paixão por Patti Maionese. Com o cachorro Costelinha e o amigo Skeeter, ele enfrenta situações típicas da pré-adolescência, muitas vezes imaginando-se como o herói Homem-Codorna.",
+      "temporadas_total": 7,
+      "episodios_total": 117,
+      "cor": "#9b5de5",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "1ª temporada (Nickelodeon) PT-BR localizada; demais não confirmadas. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Doug",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Doug",
+        "https://dublagembrasileira.com.br/?p=20798"
+      ],
+      "notas": "7 temporadas = 4 da fase Nickelodeon (1991-1994) + 3 da fase Disney/ABC (1996-1999). No Brasil: estreia legendada em 1º/10/1994 no bloco Nickelodeon do Multishow (como Doug: O Atolado), TV aberta na TV Cultura em 14/01/1995, SBT a partir de 1996 e fase Disney no Disney Club do SBT em 1998. Divergência: ficha indica 117 episódios; a lista de episódios soma 116 (52 Nickelodeon + 64 Disney, com menção a 65 na fase Disney em outras fontes). Adotado 117 da ficha principal. Rede Manchete citada apenas em fonte fraca (wiki de transmissões internacionais), não incluída."
+    },
+    {
+      "id": "rugrats-os-anjinhos",
+      "titulo_brasil": "Rugrats: Os Anjinhos",
+      "titulo_original": "Rugrats",
+      "ano_estreia": 1991,
+      "pais": "Estados Unidos",
+      "estudio": "Klasky Csupo; Nickelodeon Animation Studios",
+      "emissoras_brasil": [
+        "Multishow",
+        "TV Cultura",
+        "SBT",
+        "Rede Globo",
+        "Nickelodeon",
+        "Rede Aparecida",
+        "Nick Jr."
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Bebês como Tommy, Chuckie e os gêmeos Phil e Lil enxergam o cotidiano como uma grande aventura e se comunicam numa linguagem que os adultos não entendem. A prima Angelica, de três anos, costuma tirar vantagem dos menores, gerando confusões dentro e fora de casa.",
+      "temporadas_total": 9,
+      "episodios_total": 172,
+      "cor": "#f15bb5",
+      "destaque": false,
+      "archive": {
+        "status": "episodios_isolados",
+        "idioma": "por (abertura) / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Só abertura PT-BR e episódio isolado eng; nenhuma temporada clássica localizada (item de temporada encontrado é do reboot 2021, excluído). Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Rugrats",
+        "https://canaltech.com.br/series/8-desenhos-animados-que-marcaram-os-anos-1990/",
+        "https://www.adoroCinema.com/noticias/filmes/noticia-141642/"
+      ],
+      "notas": "No Brasil: estreia legendada em 1º/10/1994 no bloco Nickelodeon do Multishow (como Os Pestinhas), TV aberta na TV Cultura em 21/05/1995, SBT a partir de 1996 até 2003 e Globo (TV Globinho) a partir de 2002. Divergência de contagem: 172 episódios (Wikipédia PT/Canaltech), 174 (AdoroCinema) ou 322 segmentos em catálogos de streaming; adotado 172 episódios completos."
+    },
+    {
+      "id": "batman-a-serie-animada",
+      "titulo_brasil": "Batman: A Série Animada",
+      "titulo_original": "Batman: The Animated Series",
+      "ano_estreia": 1992,
+      "pais": "Estados Unidos",
+      "estudio": "Warner Bros. Animation; DC Comics",
+      "emissoras_brasil": [
+        "SBT",
+        "Rede Record",
+        "Cartoon Network",
+        "Warner Channel",
+        "Tooncast",
+        "Adult Swim"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Bruce Wayne combate o crime em Gotham City como Batman, enfrentando vilões como Coringa, Mulher-Gato e Senhor Frio. Com visual sombrio inspirado no cinema noir e histórias mais maduras, a série mistura ação e drama policial.",
+      "temporadas_total": 2,
+      "episodios_total": 85,
+      "cor": "#00bbf9",
+      "destaque": true,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-PT) / eng",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Episódios PT-PT (não PT-BR) e temporada 2 eng; dublagem brasileira não confirmada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Batman:_The_Animated_Series",
+        "https://geekquantico.com.br/conheca-todas-as-series-animadas-da-dc-comics/",
+        "https://www.planocritico.com/critica-batman-a-serie-animada-completa/"
+      ],
+      "notas": "Também chamado O Novo Batman no Brasil; nos episódios finais, As Aventuras de Batman e Robin. Divergência de temporadas: ficha da Wikipédia PT indica 2 temporadas/85 episódios, enquanto catálogos de streaming dividem os mesmos 85 episódios em 4 temporadas e outra crítica fala em 3; adotado 2. HBO Max consta na ficha como exibição no Brasil, mas é streaming, não emissora, por isso não incluído em emissoras_brasil. Data original citada como 5 ou 7 de setembro de 1992 conforme a fonte; ano confirmado: 1992."
+    },
+    {
+      "id": "x-men-1992",
+      "titulo_brasil": "X-Men",
+      "titulo_original": "X-Men: The Animated Series",
+      "ano_estreia": 1992,
+      "pais": "Estados Unidos e Canadá",
+      "estudio": "Marvel Entertainment Group / Saban Entertainment / Graz Entertainment",
+      "emissoras_brasil": [
+        "TV Globo",
+        "Fox Kids"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Um grupo de mutantes liderado pelo Professor Xavier defende humanos e mutantes em meio ao preconceito e à perseguição. A equipe enfrenta robôs caçadores, vilões como Magneto e Apocalipse e conflitos internos sobre aceitação. As histórias são serializadas e adaptam sagas conhecidas dos quadrinhos.",
+      "temporadas_total": 5,
+      "episodios_total": 76,
+      "cor": "#fee440",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por / russo",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Item dublado PT localizado; temporadas/completude não declaradas no título. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/X-Men:_The_Animated_Series",
+        "https://dublagembrasileira.com.br/?p=3619"
+      ],
+      "notas": "Empresas produtoras listadas na infobox incluem também Marvel Studios (1997); campo estudio resume as principais. No Brasil, exibição na Globo em TV Colosso/TV Globinho e na Fox Kids conforme fontes."
+    },
+    {
+      "id": "homem-aranha-1994",
+      "titulo_brasil": "Homem-Aranha",
+      "titulo_original": "Spider-Man: The Animated Series",
+      "ano_estreia": 1994,
+      "pais": "Estados Unidos",
+      "estudio": "Marvel Comics/Marvel Films / New World Animation",
+      "emissoras_brasil": [
+        "Fox Kids",
+        "Rede Globo"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Peter Parker equilibra a vida de estudante e fotógrafo com o combate ao crime como Homem-Aranha em Nova York. Ele enfrenta vilões clássicos como Duende Verde, Venom e Doutor Octopus, muitas vezes em arcos contínuos. Outros heróis da Marvel aparecem ao longo da série.",
+      "temporadas_total": 5,
+      "episodios_total": 65,
+      "cor": "#00f5d4",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "fre / eng",
+        "dublagem_pt": null,
+        "url_publicavel": null,
+        "observacao": "Temporadas 2 e 3 em francês (ano 1993 no título do item diverge da estreia 1994); dublagem PT não localizada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Spider-Man:_The_Animated_Series",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Spider-Man:_The_Animated_Series"
+      ],
+      "notas": "Texto da Wikipédia PT também credita a produção à Marvel Productions; infobox lista Marvel Comics/Marvel Films e New World Animation. Estreia brasileira citada: Fox Kids em 1 de julho de 1995, além da Rede Globo."
+    },
+    {
+      "id": "animaniacs",
+      "titulo_brasil": "Os Animaniacs",
+      "titulo_original": "Animaniacs",
+      "ano_estreia": 1993,
+      "pais": "Estados Unidos",
+      "estudio": "Amblin Entertainment / Warner Bros. Animation",
+      "emissoras_brasil": [
+        "Rede Globo",
+        "SBT",
+        "Cartoon Network",
+        "Boomerang",
+        "Tooncast"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Os irmãos Warner Yakko, Wakko e Dot escapam da torre de água do estúdio e aprontam em esquetes musicais e de humor nonsense. Cada episódio reúne quadros curtos com outros personagens, como Pinky e o Cérebro. A série mistura referências à cultura pop com segmentos educativos.",
+      "temporadas_total": 5,
+      "episodios_total": 99,
+      "cor": "#ff70a6",
+      "destaque": false,
+      "archive": {
+        "status": "completo",
+        "idioma": "eng",
+        "dublagem_pt": false,
+        "url_publicavel": null,
+        "observacao": "Item declara série completa 1993 (eng); sem dublagem PT localizada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Animaniacs",
+        "https://en.wikipedia.org/wiki/Animaniacs",
+        "https://en.wikipedia.org/wiki/List_of_Animaniacs_episodes"
+      ],
+      "notas": "99 episódios de TV mais 1 filme (Wakko's Wish), não contado em episodios_total. Catálogos que contam segmentos/miniepisódios chegam a números maiores (ex.: 274 segmentos); adotado o total de episódios documentado nas Wikipédias PT/EN. Warner Channel consta na infobox PT sem confirmação no texto consultado, por isso omitido de emissoras_brasil."
+    },
+    {
+      "id": "os-cavaleiros-do-zodiaco",
+      "titulo_brasil": "Os Cavaleiros do Zodíaco",
+      "titulo_original": "Saint Seiya",
+      "ano_estreia": 1986,
+      "pais": "Japão",
+      "estudio": "Toei Animation",
+      "emissoras_brasil": [
+        "Rede Manchete",
+        "Cartoon Network",
+        "Band",
+        "Rede União",
+        "Rede 21",
+        "PlayTV",
+        "TV Metrópole",
+        "Rede Brasil",
+        "Loading",
+        "Cine+",
+        "TV Diário"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Seiya e outros jovens Cavaleiros de Bronze vestem armaduras ligadas a constelações para proteger Atena, reencarnada como Saori Kido. Eles enfrentam Cavaleiros de Prata e de Ouro e deuses como Poseidon em batalhas pelo destino da Terra. A série de TV cobre as sagas do Santuário, de Asgard e de Poseidon.",
+      "temporadas_total": null,
+      "episodios_total": 114,
+      "cor": "#70d6ff",
+      "destaque": true,
+      "archive": {
+        "status": "episodios_isolados",
+        "idioma": "por",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Episódios isolados PT (ex.: 78, 80-82, 87, 95, 106, 111, 114 nos resultados); nenhuma temporada completa confirmada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Os_Cavaleiros_do_Zod%C3%ADaco",
+        "https://en.wikipedia.org/wiki/Saint_Seiya_(TV_series)",
+        "https://www.jbox.com.br/materias/os-cavaleiros-do-zodiaco/"
+      ],
+      "notas": "Anime organizado por sagas/arcos, sem divisão oficial em temporadas na exibição original japonesa; temporadas_total=null. episodios_total=114 refere-se à série de TV (1986-1989); a Saga de Hades em OVA acrescenta 31 episódios (2002-2008), totalizando 145 na história clássica. Estreia no Brasil em 1 de setembro de 1994 pela Rede Manchete, daí decada_popularidade_brasil=1990 apesar da estreia original em 1986. Netflix consta como streaming na fonte e foi omitida de emissoras_brasil."
+    },
+    {
+      "id": "dragon-ball-z",
+      "titulo_brasil": "Dragon Ball Z",
+      "titulo_original": "Dragon Ball Z",
+      "ano_estreia": 1989,
+      "pais": "Japão",
+      "estudio": "Toei Animation",
+      "emissoras_brasil": [
+        "Cartoon Network",
+        "Rede Bandeirantes",
+        "Rede Globo",
+        "Rede Brasil",
+        "Warner Channel",
+        "Adult Swim"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Adulto e pai de Gohan, Goku descobre sua origem saiyajin e passa a defender a Terra de invasores cada vez mais poderosos. Os Guerreiros Z enfrentam Freeza, androides, Cell e Majin Boo em longas batalhas e treinamentos. As Esferas do Dragão e as transformações, como o Super Saiyajin, movem a trama.",
+      "temporadas_total": null,
+      "episodios_total": 291,
+      "cor": "#ff9770",
+      "destaque": true,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Temporadas 1-4 PT-BR localizadas; completude total da série não confirmada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Dragon_Ball_Z",
+        "https://www.jbox.com.br/2023/04/03/dragon-ball-z-kai-dublagem-comeca-a-chegar-a-crunchyroll-em-abril/",
+        "https://www.jbox.com.br/2023/10/19/adult-swim-chega-em-31-de-outubro-com-naruto-dragon-ball-z-e-mais/"
+      ],
+      "notas": "Anime organizado por sagas (Saiyajins, Freeza, Androides/Cell, Majin Boo), sem divisão oficial em temporadas na exibição original; temporadas_total=null. Catálogos de streaming dividem os 291 episódios em 9 'temporadas' por saga, organização de plataforma não adotada aqui. Infobox PT lista também Funimation Entertainment no campo estúdio, mas o texto credita a produção à Toei Animation (Funimation é licenciadora nos EUA). Estreia no Brasil em 1999 (Cartoon Network e Bandeirantes; Globo a partir de 2001 segundo JBox), daí decada_popularidade_brasil=1990."
+    },
+    {
+      "id": "sailor-moon",
+      "titulo_brasil": "Sailor Moon",
+      "titulo_original": "Pretty Soldier Sailor Moon",
+      "ano_estreia": 1992,
+      "pais": "Japão",
+      "estudio": "Toei Animation",
+      "emissoras_brasil": [
+        "Rede Manchete",
+        "Cartoon Network",
+        "Record TV"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Usagi Tsukino, uma adolescente comum, descobre ser a reencarnação de uma guerreira lunar e passa a defender a Terra ao lado de outras Sailors. Entre escola, romance e humor, o grupo enfrenta vilões que ameaçam o planeta em fases sucessivas.",
+      "temporadas_total": 5,
+      "episodios_total": 200,
+      "cor": "#ffd670",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "eng",
+        "dublagem_pt": false,
+        "url_publicavel": null,
+        "observacao": "Temporadas em inglês localizadas; dublagem PT não localizada. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Sailor_Moon",
+        "http://www.infoanimation.com.br/2011/01/novidades-sobre-sailor-moon-e.html",
+        "https://criticalhits.com.br/anime/5-animes-que-provam-que-os-anos-90-foram-a-melhor-decada-para-os-animes/"
+      ],
+      "notas": "Anime clássico (1992-1997) dividido em 5 fases/temporadas: Sailor Moon (46), R (43), S (38), SuperS (39) e Sailor Stars (34), totalizando 200 episódios. No Brasil, a Rede Manchete exibiu apenas a primeira fase a partir de 1996; as demais chegaram depois pelo Cartoon Network (2000) e Record TV. Título japonês também romanizado como Bishoujo Senshi Sailor Moon. Não confundir com o remake Sailor Moon Crystal."
+    },
+    {
+      "id": "yu-yu-hakusho",
+      "titulo_brasil": "Yu Yu Hakusho",
+      "titulo_original": "Yu Yu Hakusho",
+      "ano_estreia": 1992,
+      "pais": "Japão",
+      "estudio": "Studio Pierrot",
+      "emissoras_brasil": [
+        "Rede Manchete",
+        "RedeTV!",
+        "Cartoon Network",
+        "Rede 21",
+        "Band"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Yusuke Urameshi morre ao salvar uma criança e, em vez de seguir para o outro mundo, volta à vida como detetive espiritual. Ao lado de Kuwabara, Kurama e Hiei, ele enfrenta demônios, torneios e ameaças que ligam o mundo humano ao espiritual.",
+      "temporadas_total": 4,
+      "episodios_total": 112,
+      "cor": "#e9ff70",
+      "destaque": false,
+      "archive": {
+        "status": "parcial",
+        "idioma": "por (PT-BR)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Itens dublados PT-BR 1992-1994 localizados; completude episódio a episódio não verificada, por isso parcial e não completo. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Yu_Yu_Hakusho",
+        "https://www.jbox.com.br/materias/yu-yu-hakusho/",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Yu_Yu_Hakusho"
+      ],
+      "notas": "Anime exibido originalmente no Japão pela Fuji TV (1992-1995), com 112 episódios. Não há divisão oficial em temporadas como nas séries ocidentais: os 4 arcos/sagas documentados são Detetive Espiritual, Torneio das Trevas, Capítulo Negro (Sensui) e Três Reis, que funcionam como temporadas nas fichas brasileiras. Estreia no Brasil pela Rede Manchete em 1997; reprises posteriores nas demais emissoras listadas (PlayTV também citada em algumas fontes, não incluída por ser reprise tardia em canal pago)."
+    },
+    {
+      "id": "o-laboratorio-de-dexter",
+      "titulo_brasil": "O Laboratório de Dexter",
+      "titulo_original": "Dexter's Laboratory",
+      "ano_estreia": 1996,
+      "pais": "Estados Unidos",
+      "estudio": "Hanna-Barbera Cartoons / Cartoon Network Studios",
+      "emissoras_brasil": [
+        "Cartoon Network",
+        "Rede Record",
+        "SBT",
+        "Tooncast"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Dexter é um menino gênio que mantém um laboratório secreto escondido dos pais, onde cria invenções e robôs. Seus planos vivem sendo atrapalhados pela irmã mais velha, Dee Dee, e pelo rival Mandark.",
+      "temporadas_total": 4,
+      "episodios_total": 78,
+      "cor": "#8338ec",
+      "destaque": false,
+      "archive": {
+        "status": "episodios_isolados",
+        "idioma": "por",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Compilado de curtas dublados e episódio isolado; nenhuma temporada localizada. Há também fan-dub (não é dublagem oficial). Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/O_Laborat%C3%B3rio_de_Dexter",
+        "https://en.wikipedia.org/wiki/List_of_Dexter%27s_Laboratory_episodes"
+      ],
+      "notas": "78 episódios de meia hora (221 segmentos) em 4 temporadas (1996-2003), além de pilotos e do telefilme Ego Trip; alguns catálogos de streaming contam segmentos como episódios (cerca de 220), daí divergências. Produção da Hanna-Barbera nas primeiras temporadas e do Cartoon Network Studios nas finais. No Brasil estreou pelo Cartoon Network em 1996 e na TV aberta pela Rede Record em 1999; SBT e Tooncast exibiram reprises nos anos 2000."
+    },
+    {
+      "id": "as-meninas-superpoderosas-1998",
+      "titulo_brasil": "As Meninas Superpoderosas",
+      "titulo_original": "The Powerpuff Girls",
+      "ano_estreia": 1998,
+      "pais": "Estados Unidos",
+      "estudio": "Hanna-Barbera / Cartoon Network Studios",
+      "emissoras_brasil": [
+        "Cartoon Network Brasil",
+        "SBT"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Florzinha, Lindinha e Docinho são três meninas criadas em laboratório pelo Professor Utônio que ganham superpoderes. Elas protegem a cidade de Townsville de monstros e vilões como Macaco Louco e Ele, equilibrando a luta com a rotina de jardim de infância.",
+      "temporadas_total": 6,
+      "episodios_total": 78,
+      "cor": "#ffbe0b",
+      "destaque": false,
+      "archive": {
+        "status": "completo",
+        "idioma": "eng / por (episódio isolado)",
+        "dublagem_pt": true,
+        "url_publicavel": null,
+        "observacao": "Item declara série completa 1998 (eng); PT só episódio isolado T01E01a/b. Itens Geração Z são outra produção, excluídos. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/The_Powerpuff_Girls",
+        "https://www.claro.com.br/blog/tv/onde-assistir-as-meninas-superpoderosas",
+        "https://www.resumosdasnovelas.com.br/desenhos-antigos-anos-2000/"
+      ],
+      "notas": "Série original de 1998 (não o reboot de 2016): 6 temporadas e 78 episódios (1998-2005), além de especiais e um filme; catálogos que contam segmentos registram números maiores. As primeiras temporadas foram produzidas por Hanna-Barbera e Cartoon Network Studios. No Brasil, exibida pelo Cartoon Network a partir de 1999 e na TV aberta pelo SBT (Bom Dia & Cia) até 2010."
+    },
+    {
+      "id": "pokemon",
+      "titulo_brasil": "Pokémon",
+      "titulo_original": "Pocket Monsters",
+      "ano_estreia": 1997,
+      "pais": "Japão",
+      "estudio": "OLM, Inc.",
+      "emissoras_brasil": [
+        "Record TV",
+        "Cartoon Network",
+        "TV Globo",
+        "RedeTV!"
+      ],
+      "decada_popularidade": "1990",
+      "sinopse": "Ash Ketchum parte em jornada para se tornar um Mestre Pokémon, acompanhado pelo Pikachu e por amigos que encontra pelo caminho. A cada região, ele captura e treina novas criaturas, disputa ginásios e ligas e escapa das armadilhas da Equipe Rocket.",
+      "temporadas_total": null,
+      "episodios_total": null,
+      "cor": "#fb5607",
+      "destaque": true,
+      "archive": {
+        "status": "parcial",
+        "idioma": "não indicado",
+        "dublagem_pt": null,
+        "url_publicavel": null,
+        "observacao": "Capítulos 1-13 da 1ª temporada e DVD Indigo League; idioma/dublagem PT não indicados nos metadados. Direitos: não confirmado (localizado_sem_link_direto). Conteúdo localizado é upload de terceiro sem autorização/domínio público confirmado: sem link direto neste catálogo."
+      },
+      "temporadas": [],
+      "fontes": [
+        "https://pt.wikipedia.org/wiki/Pok%C3%A9mon_(anime)",
+        "https://pt.wikipedia.org/wiki/Lista_de_epis%C3%B3dios_de_Pok%C3%A9mon_(temporadas_1%E2%80%939)",
+        "https://fkweb.com.br/site/tv/especiais/pokemon/"
+      ],
+      "notas": "Franquia ainda em produção, por isso temporadas_total e episodios_total ficam null: qualquer total fica desatualizado. Contexto documentado nas fontes consultadas: a fase protagonizada por Ash (1997-2023) somou 1.234 episódios e a série seguiu com Pokémon Horizons (novos protagonistas Liko e Rain) a partir de 2023; nas transmissões internacionais as séries japonesas são divididas em temporadas numeradas (28 até a fase Horizons, segundo a fonte). Estreia no Japão pela TV Tokyo em 1º de abril de 1997 e no Brasil pela Record TV em 10 de maio de 1999, depois também Cartoon Network, TV Globo e RedeTV!."
+    }
+  ]
+}
